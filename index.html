@@ -3,195 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PKL - Book iCafe Workstation (PC)</title>
+  <title>Login - Perpustakaan Kuala Lumpur (PKL)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="app-frame">
-    <!-- Top Header -->
-    <header class="app-header">
-      <div class="brand">
-        <div class="brand-logo">PKL</div>
-        <div>
-          <div class="brand-title">Perpustakaan Kuala Lumpur (PKL)</div>
-          <div class="brand-sub">iCafe &amp; Discussion Room Booking System</div>
+<body class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-logo">
+        <i data-lucide="landmark" style="width: 28px; height: 28px;"></i>
+      </div>
+      <h1>Perpustakaan Kuala Lumpur</h1>
+      <p>iCafe &amp; Discussion Room Booking System</p>
+    </div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label for="member-name">Full Name</label>
+        <div class="input-wrapper">
+          <i data-lucide="user"></i>
+          <input type="text" id="member-name" value="George" placeholder="Enter your name" required />
         </div>
       </div>
 
-      <div class="header-right">
-        <button class="icon-btn" title="Notifications">🔔</button>
-        <div class="user-chip" id="userChip" title="Click to test logged-in user">
-          <span>👤</span>
-          <div>
-            <strong id="headerUserName">Aina</strong>
-            <span id="headerMemberId">(PKL Member: PKL-20241829)</span>
-          </div>
+      <div class="form-group">
+        <label for="member-id">PKL Member ID</label>
+        <div class="input-wrapper">
+          <i data-lucide="id-card"></i>
+          <input type="text" id="member-id" value="PKL-20241829" placeholder="e.g., PKL-20241829" required />
         </div>
-        <button class="icon-btn" id="logoutBtn" title="Logout">⇥</button>
       </div>
-    </header>
 
-    <!-- Main Body -->
-    <div class="app-body">
-      <!-- Sidebar -->
-      <aside class="sidebar">
-        <ul class="nav-list">
-          <li class="nav-item"><a href="#">🏠 Dashboard</a></li>
-          <li class="nav-item"><a href="#">👥 Book Discussion Room</a></li>
-          <li class="nav-item"><a href="#" class="active">💻 Book iCafe PC</a></li>
-          <li class="nav-item"><a href="#">📅 My Bookings</a></li>
-          <li class="nav-item"><a href="#">📄 PKL Rules &amp; Guidelines</a></li>
-          <li class="nav-item"><a href="#">🎧 Support</a></li>
-        </ul>
-
-        <div class="sidebar-footer">
-          <div class="avatar-circle" id="sidebarAvatar">A</div>
-          <div>
-            <div class="sidebar-user-name" id="sidebarUserName">Aina</div>
-            <div class="sidebar-user-role" id="sidebarUserRole">(PKL Member)</div>
-          </div>
+      <div class="form-group">
+        <label for="member-password">Password</label>
+        <div class="input-wrapper">
+          <i data-lucide="lock"></i>
+          <input type="password" id="member-password" value="••••••••" placeholder="Enter password" required />
         </div>
-      </aside>
+      </div>
 
-      <!-- Main Content -->
-      <main class="content">
-        <div>
-          <div class="breadcrumb">Home &gt; <span>Book iCafe PC</span></div>
-          <h1 class="page-title">Book iCafe Workstation (PC)</h1>
-          <p class="page-subtitle">
-            Choose an available PC workstation for your study session at Perpustakaan Kuala Lumpur (Level 2 iCafe Area)
-          </p>
+      <div class="login-options">
+        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+          <input type="checkbox" checked /> Remember me
+        </label>
+        <a href="#" onclick="alert('Please contact PKL Front Counter with your MyKad/Passport to reset your Symphony password.'); return false;">Forgot password?</a>
+      </div>
 
-          <!-- Filters -->
-          <div class="filters-row">
-            <select id="dateSelect" class="filter-select">
-              <option value="16 Dec 2026" selected>📅 Wed, 16 Dec 2026</option>
-              <option value="17 Dec 2026">📅 Thu, 17 Dec 2026</option>
-              <option value="18 Dec 2026">📅 Fri, 18 Dec 2026</option>
-            </select>
+      <button type="submit" class="btn-primary btn-full">
+        <span>Sign In to Booking Portal</span>
+        <i data-lucide="arrow-right" style="width: 17px; height: 17px;"></i>
+      </button>
+    </form>
 
-            <select id="timeSelect" class="filter-select">
-              <option value="2:00 PM - 4:00 PM" selected>🕒 2:00 PM - 4:00 PM (2 Hours)</option>
-              <option value="4:00 PM - 6:00 PM">🕒 4:00 PM - 6:00 PM (2 Hours)</option>
-            </select>
-
-            <select id="areaSelect" class="filter-select">
-              <option value="PKL Main iCafe Area (Level 2)" selected>📍 PKL Main iCafe Area (Level 2)</option>
-            </select>
-          </div>
-
-          <!-- Legend -->
-          <div class="legend-row" id="legendRow">
-            <div class="legend-item"><span class="dot dot-avail"></span> Available (<span id="countAvail">6</span>)</div>
-            <div class="legend-item"><span class="dot dot-occ"></span> Occupied (<span id="countOcc">2</span>)</div>
-            <div class="legend-item"><span class="dot dot-maint"></span> Maintenance (<span id="countMaint">1</span>)</div>
-            <div class="legend-item"><span class="dot dot-sel"></span> Selected (<span id="countSel">1</span>)</div>
-          </div>
-
-          <!-- Workstations Grid -->
-          <div class="pc-grid" id="pcGrid"></div>
-        </div>
-
-        <!-- Bottom Action Bar -->
-        <div class="summary-bar">
-          <div class="summary-info">
-            <div>Selected Workstation: <strong id="summaryPc">PC-07</strong></div>
-            <span class="divider">|</span>
-            <div>Date: <strong id="summaryDate">16 Dec 2026</strong></div>
-            <span class="divider">|</span>
-            <div>Time: <strong id="summaryTime">2:00 PM - 4:00 PM</strong></div>
-          </div>
-
-          <button class="proceed-btn" id="proceedBtn">Proceed to Booking →</button>
-        </div>
-      </main>
+    <div class="login-hint">
+      Demo Access: Pre-filled with active PKL Member credentials. Click <strong>Sign In</strong> to continue.
     </div>
   </div>
 
   <script>
-    const workstations = [
-      { id: "PC-01", status: "available", icon: "🖥️" },
-      { id: "PC-02", status: "available", icon: "🖥️" },
-      { id: "PC-03", status: "occupied",  icon: "🖥️" },
-      { id: "PC-04", status: "available", icon: "🖥️" },
-      { id: "PC-05", status: "available", icon: "🖥️" },
-      { id: "PC-06", status: "available", icon: "🖥️" },
-      { id: "PC-07", status: "selected",  icon: "🖥️" },
-      { id: "PC-08", status: "occupied",  icon: "🖥️" },
-      { id: "PC-09", status: "available", icon: "🖥️" },
-      { id: "PC-10", status: "maintenance", icon: "🛠️" }
-    ];
+    lucide.createIcons();
 
-    const pcGrid = document.getElementById("pcGrid");
-    const summaryPc = document.getElementById("summaryPc");
-    const summaryDate = document.getElementById("summaryDate");
-    const summaryTime = document.getElementById("summaryTime");
-    const dateSelect = document.getElementById("dateSelect");
-    const timeSelect = document.getElementById("timeSelect");
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('member-name').value.trim() || 'George';
+      const memberId = document.getElementById('member-id').value.trim() || 'PKL-20241829';
 
-    function capitalize(str) {
-      return str.charAt(0).toUpperCase() + str.slice(1);
-    }
+      localStorage.setItem('pkl_user_name', name);
+      localStorage.setItem('pkl_member_id', memberId);
 
-    function updateCounts() {
-      const avail = workstations.filter(w => w.status === "available").length;
-      const occ = workstations.filter(w => w.status === "occupied").length;
-      const maint = workstations.filter(w => w.status === "maintenance").length;
-      const sel = workstations.filter(w => w.status === "selected").length;
-
-      document.getElementById("countAvail").textContent = avail;
-      document.getElementById("countOcc").textContent = occ;
-      document.getElementById("countMaint").textContent = maint;
-      document.getElementById("countSel").textContent = sel;
-
-      const selectedItem = workstations.find(w => w.status === "selected");
-      summaryPc.textContent = selectedItem ? selectedItem.id : "None";
-    }
-
-    function renderGrid() {
-      pcGrid.innerHTML = "";
-      workstations.forEach((pc) => {
-        const card = document.createElement("div");
-        card.className = `pc-card ${pc.status}`;
-        card.innerHTML = `
-          <div class="pc-icon">${pc.icon}</div>
-          <div class="pc-code">${pc.id}</div>
-          <span class="status-badge">${capitalize(pc.status)}</span>
-        `;
-
-        if (pc.status === "available") {
-          card.addEventListener("click", () => {
-            workstations.forEach(item => {
-              if (item.status === "selected") item.status = "available";
-            });
-            pc.status = "selected";
-            renderGrid();
-          });
-        }
-
-        pcGrid.appendChild(card);
-      });
-      updateCounts();
-    }
-
-    dateSelect.addEventListener("change", () => {
-      summaryDate.textContent = dateSelect.value;
+      window.location.href = 'discussion-rooms.html';
     });
-
-    timeSelect.addEventListener("change", () => {
-      summaryTime.textContent = timeSelect.value;
-    });
-
-    proceedBtn.addEventListener("click", () => {
-      const selectedItem = workstations.find(w => w.status === "selected");
-      if (!selectedItem) {
-        alert("Please select an available PC workstation first.");
-        return;
-      }
-      alert(`Booking details:\nWorkstation: ${selectedItem.id}\nDate: ${dateSelect.value}\nTime: ${timeSelect.value}`);
-    });
-
-    renderGrid();
   </script>
 </body>
 </html>
