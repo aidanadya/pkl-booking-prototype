@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discussion Room Selection - Perpustakaan Kuala Lumpur</title>
+  <!-- Google Fonts & Lucide Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="discussion-rooms.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo-box">
+        <i data-lucide="landmark" class="logo-icon"></i>
+      </div>
+      <span class="brand-title">Perpustakaan Kuala Lumpur</span>
+      <span class="brand-divider">|</span>
+      <span class="system-subtitle">iCafe &amp; Discussion Room Booking System</span>
+    </div>
+
+    <div class="topbar-right">
+      <button class="icon-btn" title="Notifications">
+        <i data-lucide="bell"></i>
+      </button>
+      <div class="user-pill">
+        <i data-lucide="user"></i>
+        <span>George (PKL Member: PKL-20241829)</span>
+      </div>
+      <button class="icon-btn" title="Logout">
+        <i data-lucide="log-out"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Wrapper -->
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <nav class="nav-menu">
+        <a href="#" class="nav-item">
+          <i data-lucide="home"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item active">
+          <i data-lucide="calendar-plus"></i>
+          <span>Book Discussion Room</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i data-lucide="monitor"></i>
+          <span>Book iCafe PC</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i data-lucide="calendar-check"></i>
+          <span>My Bookings</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i data-lucide="file-text"></i>
+          <span>PKL Rules &amp; Guidelines</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i data-lucide="headphones"></i>
+          <span>Support</span>
+        </a>
+      </nav>
+
+      <!-- Bottom Profile Card -->
+      <div class="sidebar-profile">
+        <div class="avatar-circle">
+          <i data-lucide="user"></i>
+        </div>
+        <div class="profile-info">
+          <div class="profile-name">George</div>
+          <div class="profile-role">(PKL Member)</div>
+        </div>
+        <i data-lucide="chevrons-up-down" class="profile-chevron"></i>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="#">Home</a>
+        <i data-lucide="chevron-right"></i>
+        <span>Book Discussion Room</span>
+      </nav>
+
+      <!-- Page Title -->
+      <div class="page-header">
+        <h1>Discussion Room Selection</h1>
+        <p>Reserve a collaborative room at Perpustakaan Kuala Lumpur</p>
+      </div>
+
+      <!-- Filter Bar -->
+      <section class="filter-bar">
+        <div class="filter-group">
+          <i data-lucide="calendar"></i>
+          <input type="date" id="filter-date" value="2026-12-16" />
+        </div>
+
+        <div class="filter-group">
+          <i data-lucide="clock"></i>
+          <select id="filter-time">
+            <option value="2:00 PM – 4:00 PM (2 Hours)" selected>Time: 2:00 PM – 4:00 PM (2 Hours)</option>
+            <option value="10:00 AM – 12:00 PM (2 Hours)">Time: 10:00 AM – 12:00 PM (2 Hours)</option>
+            <option value="4:00 PM – 6:00 PM (2 Hours)">Time: 4:00 PM – 6:00 PM (2 Hours)</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <i data-lucide="users"></i>
+          <select id="filter-capacity">
+            <option value="all">Capacity: All (4–8 Pax)</option>
+            <option value="4">4 Pax</option>
+            <option value="6">6 Pax</option>
+            <option value="8">8 Pax</option>
+          </select>
+        </div>
+
+        <div class="filter-group search-group">
+          <i data-lucide="search"></i>
+          <input type="text" id="filter-search" placeholder="Search room..." />
+        </div>
+
+        <button class="btn-primary" id="apply-filters-btn">Apply Filters</button>
+      </section>
+
+      <!-- Rooms Grid -->
+      <section class="rooms-grid" id="rooms-grid">
+        <!-- Room A1 -->
+        <div class="room-card" data-name="Discussion Room A1 (Level 1)" data-capacity="6">
+          <h2 class="room-title">Discussion Room A1 (Level 1)</h2>
+          <div class="room-meta">
+            <span class="capacity-text">
+              <i data-lucide="users"></i> Capacity: 6 Pax
+            </span>
+            <span class="badge badge-available">
+              <span class="dot"></span> Available
+            </span>
+          </div>
+          <div class="amenities-list">
+            <span class="amenity-tag"><i data-lucide="square"></i> Whiteboard</span>
+            <span class="amenity-tag"><i data-lucide="tv"></i> LED Display</span>
+            <span class="amenity-tag"><i data-lucide="snowflake"></i> Air-Cond</span>
+            <span class="amenity-tag"><i data-lucide="plug"></i> Power Outlets</span>
+          </div>
+          <button class="btn-select" onclick="openBookingModal('Discussion Room A1 (Level 1)', '6 Pax')">
+            Select Room
+          </button>
+        </div>
+
+        <!-- Room A2 -->
+        <div class="room-card" data-name="Discussion Room A2 (Level 1)" data-capacity="8">
+          <h2 class="room-title">Discussion Room A2 (Level 1)</h2>
+          <div class="room-meta">
+            <span class="capacity-text">
+              <i data-lucide="users"></i> Capacity: 8 Pax
+            </span>
+            <span class="badge badge-booked">
+              <span class="dot"></span> Booked until 4:00 PM
+            </span>
+          </div>
+          <div class="amenities-list">
+            <span class="amenity-tag"><i data-lucide="projector"></i> Projector</span>
+            <span class="amenity-tag"><i data-lucide="square"></i> Whiteboard</span>
+            <span class="amenity-tag"><i data-lucide="snowflake"></i> Air-Cond</span>
+            <span class="amenity-tag"><i data-lucide="plug"></i> Power Outlets</span>
+          </div>
+          <button class="btn-disabled" disabled>Unavailable</button>
+        </div>
+
+        <!-- Room B1 -->
+        <div class="room-card" data-name="Discussion Room B1 (Level 2)" data-capacity="4">
+          <h2 class="room-title">Discussion Room B1 (Level 2)</h2>
+          <div class="room-meta">
+            <span class="capacity-text">
+              <i data-lucide="users"></i> Capacity: 4 Pax
+            </span>
+            <span class="badge badge-available">
+              <span class="dot"></span> Available
+            </span>
+          </div>
+          <div class="amenities-list">
+            <span class="amenity-tag"><i data-lucide="square"></i> Whiteboard</span>
+            <span class="amenity-tag"><i data-lucide="tv"></i> LED Display</span>
+            <span class="amenity-tag"><i data-lucide="snowflake"></i> Air-Cond</span>
+            <span class="amenity-tag"><i data-lucide="plug"></i> Power Outlets</span>
+          </div>
+          <button class="btn-select" onclick="openBookingModal('Discussion Room B1 (Level 2)', '4 Pax')">
+            Select Room
+          </button>
+        </div>
+
+        <!-- Room B2 -->
+        <div class="room-card" data-name="Discussion Room B2 (Level 2)" data-capacity="6">
+          <h2 class="room-title">Discussion Room B2 (Level 2)</h2>
+          <div class="room-meta">
+            <span class="capacity-text">
+              <i data-lucide="users"></i> Capacity: 6 Pax
+            </span>
+            <span class="badge badge-maintenance">
+              <span class="dot"></span> Under Maintenance
+            </span>
+          </div>
+          <div class="amenities-list">
+            <span class="amenity-tag"><i data-lucide="square"></i> Whiteboard</span>
+            <span class="amenity-tag"><i data-lucide="tv"></i> LED Display</span>
+            <span class="amenity-tag"><i data-lucide="snowflake"></i> Air-Cond</span>
+            <span class="amenity-tag"><i data-lucide="plug"></i> Power Outlets</span>
+          </div>
+          <button class="btn-disabled" disabled>Under Maintenance</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Booking Confirmation Modal -->
+  <div class="modal-overlay" id="booking-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Confirm Room Reservation</h3>
+        <button class="close-modal" onclick="closeBookingModal()">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Room:</strong> <span id="modal-room-name"></span></p>
+        <p><strong>Max Capacity:</strong> <span id="modal-room-cap"></span></p>
+        <p><strong>Date:</strong> <span id="modal-date"></span></p>
+        <p><strong>Time Slot:</strong> <span id="modal-time"></span></p>
+        <p><strong>Member:</strong> George (PKL-20241829)</p>
+
+        <div class="modal-input-group">
+          <label for="modal-pax-select"><strong>Number of Pax:</strong></label>
+          <select id="modal-pax-select"></select>
+        </div>
+        <p class="modal-note">
+          *Full room will be reserved for your session (suitable for individual online meetings or group discussions).
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeBookingModal()">Cancel</button>
+        <button class="btn-primary" onclick="confirmBooking()">Confirm Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Filter Functionality
+    const applyBtn = document.getElementById('apply-filters-btn');
+    const searchInput = document.getElementById('filter-search');
+    const capacitySelect = document.getElementById('filter-capacity');
+    const roomCards = document.querySelectorAll('.room-card');
+
+    function filterRooms() {
+      const searchText = searchInput.value.toLowerCase().trim();
+      const selectedCap = capacitySelect.value;
+
+      roomCards.forEach(card => {
+        const roomName = card.getAttribute('data-name').toLowerCase();
+        const roomCap = card.getAttribute('data-capacity');
+
+        const matchesSearch = roomName.includes(searchText);
+        const matchesCap = selectedCap === 'all' || roomCap === selectedCap;
+
+        card.style.display = (matchesSearch && matchesCap) ? 'flex' : 'none';
+      });
+    }
+
+    applyBtn.addEventListener('click', filterRooms);
+    searchInput.addEventListener('keyup', filterRooms);
+
+    // Modal Functionality
+    const modal = document.getElementById('booking-modal');
+    const paxSelect = document.getElementById('modal-pax-select');
+
+    function openBookingModal(roomName, capacityText) {
+      document.getElementById('modal-room-name').textContent = roomName;
+      document.getElementById('modal-room-cap').textContent = capacityText;
+      document.getElementById('modal-date').textContent = document.getElementById('filter-date').value;
+      document.getElementById('modal-time').textContent = document.getElementById('filter-time').value.replace('Time: ', '');
+
+      // Auto-generate dropdown 1 hingga max capacity bilik tersebut
+      const maxPax = parseInt(capacityText);
+      paxSelect.innerHTML = '';
+      for (let i = 1; i <= maxPax; i++) {
+        const option = document.createElement('option');
+        option.value = `${i} Pax`;
+        option.textContent = `${i} Pax`;
+        if (i === maxPax) option.selected = true;
+        paxSelect.appendChild(option);
+      }
+
+      modal.classList.add('show');
+    }
+
+    function closeBookingModal() {
+      modal.classList.remove('show');
+    }
+
+    function confirmBooking() {
+      const room = document.getElementById('modal-room-name').textContent;
+      const selectedPax = paxSelect.value;
+      alert(`Success! ${room} (${selectedPax}) has been reserved for George (PKL-20241829).`);
+      closeBookingModal();
+    }
+  </script>
+</body>
+</html>
