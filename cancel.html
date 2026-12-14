@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PKL iCafe Booking Cancelled</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="payment.css" />
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">
+        <i class="fa-solid fa-landmark"></i>
+      </div>
+      <span class="brand-title">Perpustakaan Kuala Lumpur</span>
+      <span class="brand-divider">|</span>
+      <span class="brand-subtitle">iCafe &amp; Discussion Room Booking System</span>
+    </div>
+
+    <div class="topbar-right">
+      <button class="icon-btn" title="Notifications">
+        <i class="fa-regular fa-bell"></i>
+      </button>
+      <div class="user-chip">
+        <div class="avatar"><i class="fa-regular fa-user"></i></div>
+        <div class="user-info">
+          <strong>George</strong>
+          <span>(PKL Member: PKL-20241829)</span>
+        </div>
+      </div>
+      <button class="icon-btn" title="Log Out">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <nav class="nav-menu">
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-table-cells-large"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-users-rectangle"></i>
+          <span>Book Discussion Room</span>
+        </a>
+        <a href="payment.html" class="nav-item active">
+          <i class="fa-solid fa-desktop"></i>
+          <span>Book iCafe PC</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>My Bookings</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>PKL Rules &amp; Guidelines</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-headset"></i>
+          <span>Support</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="avatar"><i class="fa-regular fa-user"></i></div>
+        <div class="user-info">
+          <strong>George</strong>
+          <span>(PKL Member)</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        <span>Home</span>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Book iCafe PC</span>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span class="current">Booking Cancelled</span>
+      </div>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>PKL iCafe Booking Cancelled</h1>
+        <p>Your payment session was cancelled and the workstation slot has been released.</p>
+      </div>
+
+      <!-- CANCELLATION CARD -->
+      <section class="card status-card">
+        <div class="status-icon cancelled">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </div>
+        <h2>Payment &amp; Booking Cancelled</h2>
+        <p class="status-sub">
+          No charges were made to your account, <strong>George</strong>. Your temporary hold on <strong>iCafe Workstation PC-07</strong> has been released.
+        </p>
+
+        <div class="receipt-box">
+          <div class="receipt-header">
+            <div>
+              <span class="detail-label">Cancelled Workstation</span>
+              <strong class="ref-code">iCafe Workstation - PC-07</strong>
+            </div>
+            <span class="status-pill cancel">CANCELLED</span>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="receipt-grid">
+            <div>
+              <span class="detail-label">Member Name</span>
+              <p class="detail-value">George (PKL-20241829)</p>
+            </div>
+            <div>
+              <span class="detail-label">Date</span>
+              <p class="detail-value">Wednesday, 16 Dec 2026</p>
+            </div>
+            <div>
+              <span class="detail-label">Time Slot</span>
+              <p class="detail-value">2:00 PM – 4:00 PM (2.0 Hours)</p>
+            </div>
+            <div>
+              <span class="detail-label">Amount Charged</span>
+              <p class="detail-value">RM 0.00</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-actions">
+          <a href="payment.html" class="btn-primary">
+            <i class="fa-solid fa-rotate-left"></i> Resume Payment
+          </a>
+          <a href="#" class="btn-secondary">
+            <i class="fa-solid fa-desktop"></i> Select Another PC
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PKL iCafe Booking Confirmed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="payment.css" />
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">
+        <i class="fa-solid fa-landmark"></i>
+      </div>
+      <span class="brand-title">Perpustakaan Kuala Lumpur</span>
+      <span class="brand-divider">|</span>
+      <span class="brand-subtitle">iCafe &amp; Discussion Room Booking System</span>
+    </div>
+
+    <div class="topbar-right">
+      <button class="icon-btn" title="Notifications">
+        <i class="fa-regular fa-bell"></i>
+      </button>
+      <div class="user-chip">
+        <div class="avatar"><i class="fa-regular fa-user"></i></div>
+        <div class="user-info">
+          <strong>George</strong>
+          <span>(PKL Member: PKL-20241829)</span>
+        </div>
+      </div>
+      <button class="icon-btn" title="Log Out">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <nav class="nav-menu">
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-table-cells-large"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-users-rectangle"></i>
+          <span>Book Discussion Room</span>
+        </a>
+        <a href="payment.html" class="nav-item active">
+          <i class="fa-solid fa-desktop"></i>
+          <span>Book iCafe PC</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>My Bookings</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>PKL Rules &amp; Guidelines</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-headset"></i>
+          <span>Support</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="avatar"><i class="fa-regular fa-user"></i></div>
+        <div class="user-info">
+          <strong>George</strong>
+          <span>(PKL Member)</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        <span>Home</span>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Book iCafe PC</span>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span class="current">Booking Confirmed</span>
+      </div>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>PKL iCafe Booking Confirmed</h1>
+        <p>Your workstation reservation and payment receipt at Perpustakaan Kuala Lumpur are confirmed.</p>
+      </div>
+
+      <!-- Stepper Bar -->
+      <div class="stepper">
+        <div class="step done">1. Select PC</div>
+        <div class="step done">2. Payment &amp; Checkout</div>
+        <div class="step active">3. Booking Confirmed</div>
+      </div>
+
+      <!-- CONFIRMATION CARD -->
+      <section class="card status-card">
+        <div class="status-icon success">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h2>Booking Confirmed!</h2>
+        <p class="status-sub">
+          Thank you, <strong>George</strong>. Your payment of <strong>RM 2.00</strong> via <strong id="subMethod">Online Banking / FPX</strong> has been received.
+        </p>
+
+        <div class="receipt-box">
+          <div class="receipt-header">
+            <div>
+              <span class="detail-label">Booking Reference</span>
+              <strong class="ref-code">PKL-BK-20261216-0042</strong>
+            </div>
+            <span class="status-pill paid">PAID &amp; CONFIRMED</span>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="receipt-grid">
+            <div>
+              <span class="detail-label">Member Name</span>
+              <p class="detail-value">George (PKL-20241829)</p>
+            </div>
+            <div>
+              <span class="detail-label">Workstation</span>
+              <p class="detail-value">iCafe PC-07 (Level 2 iCafe Zone)</p>
+            </div>
+            <div>
+              <span class="detail-label">Date</span>
+              <p class="detail-value">Wednesday, 16 Dec 2026</p>
+            </div>
+            <div>
+              <span class="detail-label">Session Time</span>
+              <p class="detail-value">2:00 PM – 4:00 PM (2.0 Hours)</p>
+            </div>
+            <div>
+              <span class="detail-label">Payment Method</span>
+              <p class="detail-value" id="receiptMethod">Online Banking / FPX</p>
+            </div>
+            <div>
+              <span class="detail-label">Total Paid</span>
+              <p class="detail-value highlight-blue">RM 2.00</p>
+            </div>
+          </div>
+
+          <div class="qr-pass">
+            <img 
+              src="https://api.qrserver.com/v1/create-qr-code/?size=90x90&data=PKL-BK-20261216-0042" 
+              alt="Booking QR Pass" 
+              style="width: 76px; height: 76px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; padding: 4px;"
+            />
+            <div>
+              <strong>Digital Check-In Pass</strong>
+              <p>Present this Booking Reference or scan the QR Pass at the Level 2 iCafe counter for verification.</p>
+            </div>
+          </div>
+
+        <div class="status-actions">
+          <button type="button" class="btn-primary" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> Print / Save Receipt
+          </button>
+          <a href="payment.html" class="btn-secondary">
+            <i class="fa-solid fa-arrow-left"></i> Back to Payment
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const chosenMethod = params.get('method');
+    if (chosenMethod) {
+      document.getElementById('subMethod').textContent = chosenMethod;
+      document.getElementById('receiptMethod').textContent = chosenMethod;
+    }
+  </script>
+
+</body>
+</html>
