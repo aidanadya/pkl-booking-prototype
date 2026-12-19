@@ -20,7 +20,7 @@
       <button class="icon-btn" id="notificationBtn" title="Notifications"><i data-lucide="bell"></i></button>
       <div class="user-pill">
         <i data-lucide="user"></i>
-        <span id="header-user-display">Aina (PKL Member: PKL-20241829)</span>
+        <span id="header-user-display">George (PKL Member: PKL-20241829)</span>
       </div>
       <button class="icon-btn" onclick="logoutUser()" title="Logout"><i data-lucide="log-out"></i></button>
     </div>
@@ -39,7 +39,7 @@
       <div class="sidebar-profile">
         <div class="avatar-circle" id="sidebar-avatar">A</div>
         <div class="profile-info">
-          <div class="profile-name" id="sidebar-user-name">Aina</div>
+          <div class="profile-name" id="sidebar-user-name">George</div>
           <div class="profile-role">(PKL Member)</div>
         </div>
       </div>
@@ -48,7 +48,7 @@
     <main class="main-content">
       <div>
         <div class="welcome-banner">
-          <h1>Welcome to Perpustakaan Kuala Lumpur, <span id="welcomeName">Aina</span>!</h1>
+          <h1>Welcome to Perpustakaan Kuala Lumpur, <span id="welcomeName">George</span>!</h1>
           <p>Member ID: <span id="welcomeId">PKL-20241829</span> • Secure your study spaces &amp; high-speed workstations today.</p>
         </div>
 
@@ -122,7 +122,7 @@
   <script>
     lucide.createIcons();
 
-    const userName = localStorage.getItem('pkl_user_name') || 'Aina';
+    const userName = localStorage.getItem('pkl_user_name') || 'George';
     const memberId = localStorage.getItem('pkl_member_id') || 'PKL-20241829';
 
     document.getElementById('header-user-display').textContent = `${userName} (PKL Member: ${memberId})`;
