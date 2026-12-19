@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PKL iCafe Workstation Payment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="payment.css" />
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">
+        <i class="fa-solid fa-landmark"></i>
+      </div>
+      <span class="brand-title">Perpustakaan Kuala Lumpur</span>
+      <span class="brand-divider"></span>
+      <span class="brand-subtitle">iCafe &amp; Discussion Room Booking System</span>
+    </div>
+
+    <div class="topbar-right">
+      <button class="icon-btn" title="Notifications">
+        <i class="fa-regular fa-bell"></i>
+      </button>
+      <div class="user-chip">
+        <i class="fa-regular fa-user"></i>
+        <span>George (PKL Member: PKL-20241829)</span>
+      </div>
+      <button class="icon-btn" title="Log Out">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <nav class="nav-menu">
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-table-cells-large"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-users-rectangle"></i>
+          <span>Book Discussion Room</span>
+        </a>
+        <a href="payment.html" class="nav-item active">
+          <i class="fa-solid fa-desktop"></i>
+          <span>Book iCafe PC</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>My Bookings</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>PKL Rules &amp; Guidelines</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-headset"></i>
+          <span>Support</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="avatar-initial">G</div>
+        <div class="user-info">
+          <strong>George</strong>
+          <span>(PKL Member)</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        <span>Home</span>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Book iCafe PC</span>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span class="current">Payment &amp; Checkout</span>
+      </div>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>PKL iCafe Workstation Payment</h1>
+        <p>Complete rental payment to secure your PC-07 booking at Perpustakaan Kuala Lumpur</p>
+      </div>
+
+      <!-- Stepper Bar -->
+      <div class="stepper">
+        <div class="step done">1. Select PC</div>
+        <div class="step active">2. Payment &amp; Checkout</div>
+        <div class="step">3. Booking Confirmed</div>
+      </div>
+
+      <!-- TWO COLUMN CHECKOUT GRID -->
+      <div class="checkout-grid">
+
+        <!-- LEFT CARD: PAYMENT FORM -->
+        <form action="confirmed.html" method="GET" class="card payment-card">
+          <h2 class="section-title">Choose Payment Method</h2>
+
+          <!-- Payment Option 1: FPX -->
+          <label class="payment-option">
+            <div class="option-left">
+              <input type="radio" name="method" value="Online Banking / FPX" checked />
+              <span>Online Banking / FPX</span>
+            </div>
+            <div class="bank-badges">
+              <span class="badge maybank">Maybank2u</span>
+              <span class="badge cimb">CIMB Clicks</span>
+              <span class="badge bimb">BANK ISLAM</span>
+            </div>
+          </label>
+
+          <!-- Payment Option 2: E-Wallet -->
+          <label class="payment-option">
+            <div class="option-left">
+              <input type="radio" name="method" value="E-Wallet" />
+              <span>E-Wallet</span>
+            </div>
+            <div class="bank-badges">
+              <span class="badge tng">TNG eWallet</span>
+              <span class="badge grab">GrabPay</span>
+            </div>
+          </label>
+
+          <!-- Member Details -->
+          <h2 class="section-title mt-24">Member Details</h2>
+          <div class="member-grid">
+            <div>
+              <span class="detail-label">Name</span>
+              <p class="detail-value">George</p>
+            </div>
+            <div>
+              <span class="detail-label">PKL Member ID</span>
+              <p class="detail-value">PKL-20241829</p>
+            </div>
+            <div>
+              <span class="detail-label">Email</span>
+              <p class="detail-value">george@student.university.edu</p>
+            </div>
+          </div>
+
+          <!-- Warning Notice -->
+          <div class="notice-box">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Note: Please complete payment within 10 minutes to secure your workstation booking.</span>
+          </div>
+
+          <!-- Terms Checkbox -->
+          <label class="terms-check">
+            <input type="checkbox" checked required />
+            <span>I agree to Perpustakaan Kuala Lumpur (PKL) iCafe <a href="#">usage terms and policy</a>.</span>
+          </label>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button type="submit" class="btn-primary">
+              <i class="fa-solid fa-lock"></i> Pay Now (RM 2.00)
+            </button>
+            <a href="cancel.html" class="btn-secondary">
+              Cancel &amp; Return
+            </a>
+          </div>
+        </form>
+
+        <!-- RIGHT CARD: BOOKING SUMMARY -->
+        <aside class="card summary-card">
+          <div class="summary-top-border"></div>
+          <h2 class="section-title">Booking Summary</h2>
+
+          <div class="summary-list">
+            <div class="summary-row">
+              <span class="label">Venue</span>
+              <span class="value">Perpustakaan Kuala Lumpur</span>
+            </div>
+
+            <div class="summary-row">
+              <span class="label">Resource</span>
+              <div class="value-right">
+                <strong>iCafe Workstation - PC-07</strong>
+                <small>Level 2 iCafe Zone</small>
+              </div>
+            </div>
+
+            <div class="summary-row">
+              <span class="label">Date</span>
+              <span class="value">Wednesday, 16 Dec 2026</span>
+            </div>
+
+            <div class="summary-row">
+              <span class="label">Time</span>
+              <span class="value">2:00 PM – 4:00 PM (2.0 Hours)</span>
+            </div>
+
+            <div class="summary-row">
+              <span class="label">Rate</span>
+              <span class="value">RM 1.00 / Hour</span>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="summary-list">
+            <div class="summary-row">
+              <span class="label">Subtotal</span>
+              <span class="value">RM 2.00</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Service Tax (0%)</span>
+              <span class="value">RM 0.00</span>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="total-row">
+            <span>Total Amount Due</span>
+            <span class="total-price">RM 2.00</span>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
