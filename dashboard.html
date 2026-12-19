@@ -3,234 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PKL iCafe Workstation Payment</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="payment.css" />
+  <title>Dashboard - Perpustakaan Kuala Lumpur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-  <!-- TOP HEADER -->
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-logo">
-        <i class="fa-solid fa-landmark"></i>
-      </div>
+    <div class="topbar-left">
+      <div class="logo-box"><i data-lucide="landmark"></i></div>
       <span class="brand-title">Perpustakaan Kuala Lumpur</span>
-      <span class="brand-divider"></span>
-      <span class="brand-subtitle">iCafe &amp; Discussion Room Booking System</span>
+      <span class="brand-divider">|</span>
+      <span class="system-subtitle">iCafe &amp; Discussion Room Booking System</span>
     </div>
-
     <div class="topbar-right">
-      <button class="icon-btn" title="Notifications">
-        <i class="fa-regular fa-bell"></i>
-      </button>
-      <div class="user-chip">
-        <i class="fa-regular fa-user"></i>
-        <span>George (PKL Member: PKL-20241829)</span>
+      <button class="icon-btn" id="notificationBtn" title="Notifications"><i data-lucide="bell"></i></button>
+      <div class="user-pill">
+        <i data-lucide="user"></i>
+        <span id="header-user-display">Aina (PKL Member: PKL-20241829)</span>
       </div>
-      <button class="icon-btn" title="Log Out">
-        <i class="fa-solid fa-arrow-right-from-bracket"></i>
-      </button>
+      <button class="icon-btn" onclick="logoutUser()" title="Logout"><i data-lucide="log-out"></i></button>
     </div>
   </header>
 
-  <!-- MAIN CONTAINER -->
-  <div class="layout">
-
-    <!-- LEFT SIDEBAR -->
+  <div class="app-container">
     <aside class="sidebar">
       <nav class="nav-menu">
-        <a href="#" class="nav-item">
-          <i class="fa-solid fa-table-cells-large"></i>
-          <span>Dashboard</span>
-        </a>
-        <a href="#" class="nav-item">
-          <i class="fa-solid fa-users-rectangle"></i>
-          <span>Book Discussion Room</span>
-        </a>
-        <a href="payment.html" class="nav-item active">
-          <i class="fa-solid fa-desktop"></i>
-          <span>Book iCafe PC</span>
-        </a>
-        <a href="#" class="nav-item">
-          <i class="fa-regular fa-calendar-check"></i>
-          <span>My Bookings</span>
-        </a>
-        <a href="#" class="nav-item">
-          <i class="fa-regular fa-file-lines"></i>
-          <span>PKL Rules &amp; Guidelines</span>
-        </a>
-        <a href="#" class="nav-item">
-          <i class="fa-solid fa-headset"></i>
-          <span>Support</span>
-        </a>
+        <a href="dashboard.html" class="nav-item active"><i data-lucide="home"></i><span>Dashboard</span></a>
+        <a href="discussion-rooms.html" class="nav-item"><i data-lucide="calendar-plus"></i><span>Book Discussion Room</span></a>
+        <a href="icafe.html" class="nav-item"><i data-lucide="monitor"></i><span>Book iCafe PC</span></a>
+        <a href="#active-bookings" class="nav-item"><i data-lucide="calendar-check"></i><span>My Bookings</span></a>
+        <a href="#" class="nav-item" onclick="showToast('PKL Rules: Max 2 hours per session. Arrive within 15 minutes.'); return false;"><i data-lucide="file-text"></i><span>PKL Rules &amp; Guidelines</span></a>
+        <a href="#" class="nav-item" onclick="showToast('Support: Visit Level 1 Front Counter or call 03-2612 3500.'); return false;"><i data-lucide="headphones"></i><span>Support</span></a>
       </nav>
-
-      <div class="sidebar-footer">
-        <div class="avatar-initial">G</div>
-        <div class="user-info">
-          <strong>George</strong>
-          <span>(PKL Member)</span>
+      <div class="sidebar-profile">
+        <div class="avatar-circle" id="sidebar-avatar">A</div>
+        <div class="profile-info">
+          <div class="profile-name" id="sidebar-user-name">Aina</div>
+          <div class="profile-role">(PKL Member)</div>
         </div>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main-content">
-      <!-- Breadcrumb -->
-      <div class="breadcrumb">
-        <span>Home</span>
-        <i class="fa-solid fa-chevron-right"></i>
-        <span>Book iCafe PC</span>
-        <i class="fa-solid fa-chevron-right"></i>
-        <span class="current">Payment &amp; Checkout</span>
+      <div>
+        <div class="welcome-banner">
+          <h1>Welcome to Perpustakaan Kuala Lumpur, <span id="welcomeName">Aina</span>!</h1>
+          <p>Member ID: <span id="welcomeId">PKL-20241829</span> • Secure your study spaces &amp; high-speed workstations today.</p>
+        </div>
+
+        <h2 class="section-heading">Book a Facility</h2>
+        <div class="facility-grid">
+          <div class="facility-card">
+            <div class="facility-icon-box"><i data-lucide="users"></i></div>
+            <div class="facility-info">
+              <h3>Book Discussion Room</h3>
+              <span class="badge badge-available"><span class="dot"></span> 2 Rooms Available</span>
+              <ul>
+                <li>Capacity: 4–8 Pax (Free for Members)</li>
+                <li>Whiteboard, LED Display &amp; Air-Cond</li>
+                <li>Quiet collaborative study spaces</li>
+              </ul>
+              <a href="discussion-rooms.html" class="btn-primary btn-full">Book Discussion Room</a>
+            </div>
+          </div>
+
+          <div class="facility-card">
+            <div class="facility-icon-box"><i data-lucide="monitor"></i></div>
+            <div class="facility-info">
+              <h3>Book iCafe PC</h3>
+              <span class="badge badge-available"><span class="dot"></span> 6 PCs Available</span>
+              <ul>
+                <li>Individual workstation (RM 1.00 / Hour)</li>
+                <li>High-speed internet access</li>
+                <li>Academic &amp; productivity software</li>
+              </ul>
+              <a href="icafe.html" class="btn-primary btn-full">Book iCafe PC</a>
+            </div>
+          </div>
+        </div>
+
+        <section id="active-bookings">
+          <h2 class="section-heading">Active Bookings</h2>
+          <div class="booking-card" id="activeBookingCard">
+            <!-- Populated dynamically via script -->
+          </div>
+        </section>
       </div>
 
-      <!-- Page Header -->
-      <div class="page-header">
-        <h1>PKL iCafe Workstation Payment</h1>
-        <p>Complete rental payment to secure your PC-07 booking at Perpustakaan Kuala Lumpur</p>
-      </div>
-
-      <!-- Stepper Bar -->
-      <div class="stepper">
-        <div class="step done">1. Select PC</div>
-        <div class="step active">2. Payment &amp; Checkout</div>
-        <div class="step">3. Booking Confirmed</div>
-      </div>
-
-      <!-- TWO COLUMN CHECKOUT GRID -->
-      <div class="checkout-grid">
-
-        <!-- LEFT CARD: PAYMENT FORM -->
-        <form action="confirmed.html" method="GET" class="card payment-card">
-          <h2 class="section-title">Choose Payment Method</h2>
-
-          <!-- Payment Option 1: FPX -->
-          <label class="payment-option">
-            <div class="option-left">
-              <input type="radio" name="method" value="Online Banking / FPX" checked />
-              <span>Online Banking / FPX</span>
-            </div>
-            <div class="bank-badges">
-              <span class="badge maybank">Maybank2u</span>
-              <span class="badge cimb">CIMB Clicks</span>
-              <span class="badge bimb">BANK ISLAM</span>
-            </div>
-          </label>
-
-          <!-- Payment Option 2: E-Wallet -->
-          <label class="payment-option">
-            <div class="option-left">
-              <input type="radio" name="method" value="E-Wallet" />
-              <span>E-Wallet</span>
-            </div>
-            <div class="bank-badges">
-              <span class="badge tng">TNG eWallet</span>
-              <span class="badge grab">GrabPay</span>
-            </div>
-          </label>
-
-          <!-- Member Details -->
-          <h2 class="section-title mt-24">Member Details</h2>
-          <div class="member-grid">
-            <div>
-              <span class="detail-label">Name</span>
-              <p class="detail-value">George</p>
-            </div>
-            <div>
-              <span class="detail-label">PKL Member ID</span>
-              <p class="detail-value">PKL-20241829</p>
-            </div>
-            <div>
-              <span class="detail-label">Email</span>
-              <p class="detail-value">george@student.university.edu</p>
-            </div>
-          </div>
-
-          <!-- Warning Notice -->
-          <div class="notice-box">
-            <i class="fa-solid fa-circle-info"></i>
-            <span>Note: Please complete payment within 10 minutes to secure your workstation booking.</span>
-          </div>
-
-          <!-- Terms Checkbox -->
-          <label class="terms-check">
-            <input type="checkbox" checked required />
-            <span>I agree to Perpustakaan Kuala Lumpur (PKL) iCafe <a href="#">usage terms and policy</a>.</span>
-          </label>
-
-          <!-- Action Buttons -->
-          <div class="action-buttons">
-            <button type="submit" class="btn-primary">
-              <i class="fa-solid fa-lock"></i> Pay Now (RM 2.00)
-            </button>
-            <a href="cancel.html" class="btn-secondary">
-              Cancel &amp; Return
-            </a>
-          </div>
-        </form>
-
-        <!-- RIGHT CARD: BOOKING SUMMARY -->
-        <aside class="card summary-card">
-          <div class="summary-top-border"></div>
-          <h2 class="section-title">Booking Summary</h2>
-
-          <div class="summary-list">
-            <div class="summary-row">
-              <span class="label">Venue</span>
-              <span class="value">Perpustakaan Kuala Lumpur</span>
-            </div>
-
-            <div class="summary-row">
-              <span class="label">Resource</span>
-              <div class="value-right">
-                <strong>iCafe Workstation - PC-07</strong>
-                <small>Level 2 iCafe Zone</small>
-              </div>
-            </div>
-
-            <div class="summary-row">
-              <span class="label">Date</span>
-              <span class="value">Wednesday, 16 Dec 2026</span>
-            </div>
-
-            <div class="summary-row">
-              <span class="label">Time</span>
-              <span class="value">2:00 PM – 4:00 PM (2.0 Hours)</span>
-            </div>
-
-            <div class="summary-row">
-              <span class="label">Rate</span>
-              <span class="value">RM 1.00 / Hour</span>
-            </div>
-          </div>
-
-          <hr class="divider" />
-
-          <div class="summary-list">
-            <div class="summary-row">
-              <span class="label">Subtotal</span>
-              <span class="value">RM 2.00</span>
-            </div>
-            <div class="summary-row">
-              <span class="label">Service Tax (0%)</span>
-              <span class="value">RM 0.00</span>
-            </div>
-          </div>
-
-          <hr class="divider" />
-
-          <div class="total-row">
-            <span>Total Amount Due</span>
-            <span class="total-price">RM 2.00</span>
-          </div>
-        </aside>
-
-      </div>
+      <footer class="dashboard-footer">
+        <p>© 2026 Perpustakaan Kuala Lumpur. All Rights Reserved.</p>
+        <p>Operating Hours: 9:00 AM – 7:00 PM</p>
+      </footer>
     </main>
   </div>
 
+  <!-- Digital Pass Modal -->
+  <div class="modal-overlay" id="passModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Digital Booking Pass</h3>
+        <button class="close-modal" id="closePassModal"><i data-lucide="x"></i></button>
+      </div>
+      <div style="text-align: center;">
+        <img id="modalQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=PKL-BK-20261216-0042" alt="QR Code" style="width: 140px; height: 140px; margin: 12px auto; border: 1px solid #e2e8f0; padding: 6px; border-radius: 8px;" />
+        <h3 id="passResource" style="margin-bottom: 6px;">iCafe Workstation - PC-07</h3>
+        <p style="font-size: 13px; color: #64748b;" id="passRef">Booking ID: PKL-BK-20261216-0042</p>
+        <p style="font-size: 13px; color: #334155; margin-top: 6px;" id="passDateTime">2026-12-16 • 2:00 PM – 4:00 PM</p>
+        <div style="margin-top: 12px;">
+          <span class="badge badge-available">CONFIRMED</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    lucide.createIcons();
+
+    const userName = localStorage.getItem('pkl_user_name') || 'Aina';
+    const memberId = localStorage.getItem('pkl_member_id') || 'PKL-20241829';
+
+    document.getElementById('header-user-display').textContent = `${userName} (PKL Member: ${memberId})`;
+    document.getElementById('sidebar-user-name').textContent = userName;
+    document.getElementById('sidebar-avatar').textContent = userName.charAt(0).toUpperCase();
+    document.getElementById('welcomeName').textContent = userName;
+    document.getElementById('welcomeId').textContent = memberId;
+
+    function logoutUser() {
+      if (confirm('Are you sure you want to log out?')) {
+        localStorage.removeItem('pkl_user_name');
+        localStorage.removeItem('pkl_member_id');
+        window.location.href = 'index.html';
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    document.getElementById('notificationBtn').addEventListener('click', () => {
+      showToast('You are all caught up! No new notifications.');
+    });
+
+    // Render Active Booking from localStorage (or default)
+    const defaultBooking = {
+      ref: 'PKL-BK-20261216-0042',
+      resource: 'iCafe Workstation - PC-07',
+      location: 'Level 2, iCafe Zone',
+      date: '2026-12-16',
+      time: '2:00 PM - 4:00 PM'
+    };
+
+    const savedBooking = JSON.parse(localStorage.getItem('pkl_active_booking')) || defaultBooking;
+    const card = document.getElementById('activeBookingCard');
+
+    if (savedBooking.cancelled) {
+      card.innerHTML = `<h3>No Active Bookings</h3><p>You currently have no active bookings. Book a Discussion Room or iCafe PC above!</p>`;
+    } else {
+      card.innerHTML = `
+        <div class="booking-card-top">
+          <span class="badge badge-available"><span class="dot"></span> CONFIRMED</span>
+          <span style="font-size: 12px; color: #64748b;">Ref: ${savedBooking.ref}</span>
+        </div>
+        <h3>${savedBooking.resource}</h3>
+        <p><strong>Date:</strong> ${savedBooking.date}</p>
+        <p><strong>Time:</strong> ${savedBooking.time}</p>
+        <p><strong>Location:</strong> ${savedBooking.location}</p>
+        <div class="booking-actions">
+          <button class="btn-primary" id="viewPassBtn">View Digital Pass</button>
+          <button class="btn-secondary" id="cancelBookingBtn">Cancel Booking</button>
+        </div>
+      `;
+
+      document.getElementById('passResource').textContent = savedBooking.resource;
+      document.getElementById('passRef').textContent = `Booking ID: ${savedBooking.ref}`;
+      document.getElementById('passDateTime').textContent = `${savedBooking.date} • ${savedBooking.time}`;
+      document.getElementById('modalQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(savedBooking.ref)}`;
+
+      document.getElementById('viewPassBtn').addEventListener('click', () => {
+        document.getElementById('passModal').classList.add('show');
+      });
+
+      document.getElementById('cancelBookingBtn').addEventListener('click', () => {
+        if (confirm('Are you sure you want to cancel this booking?')) {
+          localStorage.setItem('pkl_active_booking', JSON.stringify({ cancelled: true }));
+          card.innerHTML = `<h3>No Active Bookings</h3><p>You currently have no active bookings.</p>`;
+          showToast('Your booking cancellation has been recorded.');
+        }
+      });
+    }
+
+    document.getElementById('closePassModal').addEventListener('click', () => {
+      document.getElementById('passModal').classList.remove('show');
+    });
+  </script>
 </body>
 </html>
