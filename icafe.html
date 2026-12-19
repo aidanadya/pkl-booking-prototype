@@ -9,91 +9,61 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Top Header -->
   <header class="topbar">
     <div class="topbar-left">
-      <div class="logo-box">
-        <i data-lucide="landmark"></i>
-      </div>
+      <div class="logo-box"><i data-lucide="landmark"></i></div>
       <span class="brand-title">Perpustakaan Kuala Lumpur</span>
       <span class="brand-divider">|</span>
       <span class="system-subtitle">iCafe &amp; Discussion Room Booking System</span>
     </div>
-
     <div class="topbar-right">
-      <button class="icon-btn" title="Notifications" onclick="alert('No new notifications.')">
-        <i data-lucide="bell"></i>
-      </button>
+      <button class="icon-btn" onclick="alert('No new notifications.')"><i data-lucide="bell"></i></button>
       <div class="user-pill">
         <i data-lucide="user"></i>
-        <span id="header-user-display">George (PKL Member: PKL-20241829)</span>
+        <span id="header-user-display">Aina (PKL Member: PKL-20241829)</span>
       </div>
-      <button class="icon-btn" title="Logout" onclick="logoutUser()">
-        <i data-lucide="log-out"></i>
-      </button>
+      <button class="icon-btn" onclick="logoutUser()"><i data-lucide="log-out"></i></button>
     </div>
   </header>
 
-  <!-- Main Wrapper -->
   <div class="app-container">
-    <!-- Left Sidebar -->
     <aside class="sidebar">
       <nav class="nav-menu">
-        <a href="discussion-rooms.html" class="nav-item">
-          <i data-lucide="calendar-plus"></i>
-          <span>Book Discussion Room</span>
-        </a>
-        <a href="icafe.html" class="nav-item active">
-          <i data-lucide="monitor"></i>
-          <span>Book iCafe PC</span>
-        </a>
-        <a href="#" class="nav-item" onclick="alert('My Bookings module is under development.'); return false;">
-          <i data-lucide="calendar-check"></i>
-          <span>My Bookings</span>
-        </a>
-        <a href="#" class="nav-item" onclick="alert('PKL Guidelines: iCafe rate is RM1.00 - RM2.00 per hour.'); return false;">
-          <i data-lucide="file-text"></i>
-          <span>PKL Rules &amp; Guidelines</span>
-        </a>
-        <a href="#" class="nav-item" onclick="alert('Support: Visit Level 2 iCafe Counter or call 03-2612 3500.'); return false;">
-          <i data-lucide="headphones"></i>
-          <span>Support</span>
-        </a>
+        <a href="dashboard.html" class="nav-item"><i data-lucide="home"></i><span>Dashboard</span></a>
+        <a href="discussion-rooms.html" class="nav-item"><i data-lucide="calendar-plus"></i><span>Book Discussion Room</span></a>
+        <a href="icafe.html" class="nav-item active"><i data-lucide="monitor"></i><span>Book iCafe PC</span></a>
+        <a href="dashboard.html#active-bookings" class="nav-item"><i data-lucide="calendar-check"></i><span>My Bookings</span></a>
       </nav>
-
-      <!-- Bottom Profile Card -->
       <div class="sidebar-profile">
-        <div class="avatar-circle" id="sidebar-avatar">G</div>
+        <div class="avatar-circle" id="sidebar-avatar">A</div>
         <div class="profile-info">
-          <div class="profile-name" id="sidebar-user-name">George</div>
+          <div class="profile-name" id="sidebar-user-name">Aina</div>
           <div class="profile-role">(PKL Member)</div>
         </div>
       </div>
     </aside>
 
-    <!-- Main Content -->
     <main class="main-content">
       <div>
-        <!-- Breadcrumb -->
         <nav class="breadcrumb">
-          <a href="index.html">Home</a>
+          <a href="dashboard.html">Dashboard</a>
           <i data-lucide="chevron-right"></i>
           <span>Book iCafe PC</span>
         </nav>
 
-        <!-- Page Title -->
         <div class="page-header">
           <h1>Book iCafe Workstation (PC)</h1>
-          <p>Choose an available PC workstation at Perpustakaan Kuala Lumpur (Level 2 iCafe Area • RM1.00/hour)</p>
+          <p>Choose an available PC workstation at Perpustakaan Kuala Lumpur (Level 2 iCafe Area • RM 1.00/hour)</p>
         </div>
 
-        <!-- Filters -->
-        <section class="filter-bar">
-          <div class="filter-group">
-            <i data-lucide="calendar"></i>
-            <input type="date" id="dateSelect" value="2026-12-16" />
-          </div>
+        <div class="stepper">
+          <div class="step active">1. Select PC</div>
+          <div class="step">2. Payment &amp; Checkout</div>
+          <div class="step">3. Booking Confirmed</div>
+        </div>
 
+        <section class="filter-bar">
+          <div class="filter-group"><i data-lucide="calendar"></i><input type="date" id="dateSelect" value="2026-12-16" /></div>
           <div class="filter-group">
             <i data-lucide="clock"></i>
             <select id="timeSelect">
@@ -102,16 +72,12 @@
               <option value="4:00 PM - 5:00 PM" data-hours="1">4:00 PM - 5:00 PM (1 Hour)</option>
             </select>
           </div>
-
           <div class="filter-group">
             <i data-lucide="map-pin"></i>
-            <select id="areaSelect">
-              <option value="PKL Main iCafe Area (Level 2)" selected>PKL Main iCafe Area (Level 2)</option>
-            </select>
+            <select><option selected>PKL Main iCafe Area (Level 2)</option></select>
           </div>
         </section>
 
-        <!-- Legend -->
         <div class="legend-row">
           <div class="legend-item"><span class="legend-dot dot-avail"></span> Available (<span id="countAvail">6</span>)</div>
           <div class="legend-item"><span class="legend-dot dot-occ"></span> Occupied (<span id="countOcc">2</span>)</div>
@@ -119,14 +85,12 @@
           <div class="legend-item"><span class="legend-dot dot-sel"></span> Selected (<span id="countSel">1</span>)</div>
         </div>
 
-        <!-- Workstations Grid -->
         <div class="pc-grid" id="pcGrid"></div>
       </div>
 
-      <!-- Bottom Action Bar -->
       <div class="summary-bar">
         <div class="summary-info">
-          <div>Selected Workstation: <strong id="summaryPc">PC-07</strong></div>
+          <div>Selected: <strong id="summaryPc">PC-07</strong></div>
           <span class="divider">|</span>
           <div>Date: <strong id="summaryDate">2026-12-16</strong></div>
           <span class="divider">|</span>
@@ -134,49 +98,18 @@
           <span class="divider">|</span>
           <div>Total Fee: <strong id="summaryFee">RM 2.00</strong></div>
         </div>
-
         <button class="btn-primary" id="proceedBtn">
-          <span>Proceed to Booking</span>
+          <span>Proceed to Payment</span>
           <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
         </button>
       </div>
     </main>
   </div>
 
-  <!-- iCafe Booking Confirmation Modal -->
-  <div class="modal-overlay" id="icafe-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>Confirm iCafe Workstation Booking</h3>
-        <button class="close-modal" onclick="closeIcafeModal()">
-          <i data-lucide="x"></i>
-        </button>
-      </div>
-      <div class="modal-body">
-        <p><strong>Workstation:</strong> <span id="modal-pc-id"></span></p>
-        <p><strong>Location:</strong> PKL Main iCafe Area (Level 2)</p>
-        <p><strong>Date:</strong> <span id="modal-pc-date"></span></p>
-        <p><strong>Time Slot:</strong> <span id="modal-pc-time"></span></p>
-        <p><strong>Member:</strong> <span id="modal-pc-member"></span></p>
-        <p><strong>Total Fee:</strong> <span id="modal-pc-fee"></span></p>
-        <p class="modal-note">
-          *Session activates automatically upon scanning your PKL Member ID at the workstation terminal.
-        </p>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-secondary" onclick="closeIcafeModal()">Cancel</button>
-        <button class="btn-primary" onclick="confirmIcafeBooking()">Confirm &amp; Pay</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     lucide.createIcons();
-
-    // Load User Info from Login
-    const userName = localStorage.getItem('pkl_user_name') || 'George';
+    const userName = localStorage.getItem('pkl_user_name') || 'Aina';
     const memberId = localStorage.getItem('pkl_member_id') || 'PKL-20241829';
-
     document.getElementById('header-user-display').textContent = `${userName} (PKL Member: ${memberId})`;
     document.getElementById('sidebar-user-name').textContent = userName;
     document.getElementById('sidebar-avatar').textContent = userName.charAt(0).toUpperCase();
@@ -190,100 +123,68 @@
     const workstations = [
       { id: "PC-01", status: "available", icon: "monitor" },
       { id: "PC-02", status: "available", icon: "monitor" },
-      { id: "PC-03", status: "occupied",  icon: "monitor" },
+      { id: "PC-03", status: "occupied", icon: "monitor" },
       { id: "PC-04", status: "available", icon: "monitor" },
       { id: "PC-05", status: "available", icon: "monitor" },
       { id: "PC-06", status: "available", icon: "monitor" },
-      { id: "PC-07", status: "selected",  icon: "monitor" },
-      { id: "PC-08", status: "occupied",  icon: "monitor" },
+      { id: "PC-07", status: "selected", icon: "monitor" },
+      { id: "PC-08", status: "occupied", icon: "monitor" },
       { id: "PC-09", status: "available", icon: "monitor" },
       { id: "PC-10", status: "maintenance", icon: "wrench" }
     ];
 
     const pcGrid = document.getElementById("pcGrid");
-    const summaryPc = document.getElementById("summaryPc");
-    const summaryDate = document.getElementById("summaryDate");
-    const summaryTime = document.getElementById("summaryTime");
-    const summaryFee = document.getElementById("summaryFee");
     const dateSelect = document.getElementById("dateSelect");
     const timeSelect = document.getElementById("timeSelect");
-    const proceedBtn = document.getElementById("proceedBtn");
-    const icafeModal = document.getElementById("icafe-modal");
-
-    function capitalize(str) {
-      return str.charAt(0).toUpperCase() + str.slice(1);
-    }
-
-    function updateCounts() {
-      document.getElementById("countAvail").textContent = workstations.filter(w => w.status === "available").length;
-      document.getElementById("countOcc").textContent = workstations.filter(w => w.status === "occupied").length;
-      document.getElementById("countMaint").textContent = workstations.filter(w => w.status === "maintenance").length;
-      document.getElementById("countSel").textContent = workstations.filter(w => w.status === "selected").length;
-
-      const selectedItem = workstations.find(w => w.status === "selected");
-      summaryPc.textContent = selectedItem ? selectedItem.id : "None";
-    }
 
     function renderGrid() {
       pcGrid.innerHTML = "";
-      workstations.forEach((pc) => {
+      workstations.forEach(pc => {
         const card = document.createElement("div");
         card.className = `pc-card ${pc.status}`;
         card.innerHTML = `
           <div class="pc-icon"><i data-lucide="${pc.icon}"></i></div>
           <div class="pc-code">${pc.id}</div>
-          <span class="status-badge">${capitalize(pc.status)}</span>
+          <span class="status-badge">${pc.status.charAt(0).toUpperCase() + pc.status.slice(1)}</span>
         `;
-
         if (pc.status === "available") {
           card.addEventListener("click", () => {
-            workstations.forEach(item => {
-              if (item.status === "selected") item.status = "available";
-            });
+            workstations.forEach(w => { if (w.status === "selected") w.status = "available"; });
             pc.status = "selected";
             renderGrid();
           });
         }
-
         pcGrid.appendChild(card);
       });
       lucide.createIcons();
-      updateCounts();
+      document.getElementById("countAvail").textContent = workstations.filter(w => w.status === "available").length;
+      document.getElementById("countOcc").textContent = workstations.filter(w => w.status === "occupied").length;
+      document.getElementById("countMaint").textContent = workstations.filter(w => w.status === "maintenance").length;
+      document.getElementById("countSel").textContent = workstations.filter(w => w.status === "selected").length;
+      const sel = workstations.find(w => w.status === "selected");
+      document.getElementById("summaryPc").textContent = sel ? sel.id : "None";
     }
 
-    dateSelect.addEventListener("change", () => {
-      summaryDate.textContent = dateSelect.value;
-    });
-
+    dateSelect.addEventListener("change", () => document.getElementById("summaryDate").textContent = dateSelect.value);
     timeSelect.addEventListener("change", () => {
-      summaryTime.textContent = timeSelect.value;
-      const hours = timeSelect.options[timeSelect.selectedIndex].getAttribute("data-hours") || 2;
-      summaryFee.textContent = `RM ${hours}.00`;
+      document.getElementById("summaryTime").textContent = timeSelect.value;
+      const hrs = timeSelect.options[timeSelect.selectedIndex].getAttribute("data-hours") || 2;
+      document.getElementById("summaryFee").textContent = `RM ${hrs}.00`;
     });
 
-    proceedBtn.addEventListener("click", () => {
-      const selectedItem = workstations.find(w => w.status === "selected");
-      if (!selectedItem) {
-        alert("Please select an available PC workstation first.");
-        return;
-      }
-      document.getElementById("modal-pc-id").textContent = selectedItem.id;
-      document.getElementById("modal-pc-date").textContent = dateSelect.value;
-      document.getElementById("modal-pc-time").textContent = timeSelect.value;
-      document.getElementById("modal-pc-member").textContent = `${userName} (${memberId})`;
-      document.getElementById("modal-pc-fee").textContent = summaryFee.textContent;
-      icafeModal.classList.add("show");
+    document.getElementById("proceedBtn").addEventListener("click", () => {
+      const sel = workstations.find(w => w.status === "selected");
+      if (!sel) return alert("Please select an available PC first.");
+      const hrs = timeSelect.options[timeSelect.selectedIndex].getAttribute("data-hours") || 2;
+      localStorage.setItem("pkl_pending_payment", JSON.stringify({
+        pcId: sel.id,
+        date: dateSelect.value,
+        time: timeSelect.value,
+        hours: hrs,
+        total: `RM ${hrs}.00`
+      }));
+      window.location.href = "payment.html";
     });
-
-    function closeIcafeModal() {
-      icafeModal.classList.remove("show");
-    }
-
-    function confirmIcafeBooking() {
-      const pcId = document.getElementById("modal-pc-id").textContent;
-      alert(`Success! Workstation ${pcId} has been reserved for ${userName} (${memberId}).`);
-      closeIcafeModal();
-    }
 
     renderGrid();
   </script>
