@@ -1,172 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PKL Booking System | Dashboard</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Perpustakaan Kuala Lumpur (PKL)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
 </head>
-
-<body>
-
-<div class="dashboard-container">
-
-    <aside class="sidebar">
-        <div class="sidebar-menu">
-            <a href="index.html" class="menu-item active"> ☰ Dashboard</a>
-            <a href="#" class="menu-item" data-page="Book Discussion Room"> ☰ Book Discussion Room</a>
-            <a href="#" class="menu-item" data-page="Book iCafe PC"> ☰ Book iCafe PC</a>
-            <a href="#active-bookings" class="menu-item"> ☰ My Bookings</a>
-        </div>
-
-        <div class="sidebar-bottom">
-            <div class="sidebar-user">
-                <div class="user-avatar">A</div>
-                <span>Aina (PKL Member)</span>
-            </div>
-        </div>
-    </aside>
- -
-    <main class="main-content">
-
-        
-        <header class="top-header">
-
-            <div class="header-left">
-                <div class="logo-container">
-                    <img src="images/jatanegara.jpg" alt="Jata Negara">
-                    <img src="images/logoPKL.png" alt="PKL Logo">
-                </div>
-
-                <div class="header-title">
-                    <h2>Perpustakaan Kuala Lumpur</h2>
-                    <p>iCafe & Discussion Room Booking System</p>
-                </div>
-            </div>
-
-            <div class="header-right">
-                <div class="customer-profile">
-                    <div class="profile-avatar">A</div>
-                    <div class="profile-details">
-                        <strong id="customerName">Aina</strong>
-                        <small id="customerID">PKL Member: PKL-20241829</small>
-                    </div>
-                </div>
-                <button class="header-icon" id="notificationBtn">
-                <img src="images/notifications.png" alt="Notification">
-                </button>
-
-                <button class="header-icon" id="logoutBtn">
-                <img src="images/logoutt.png" alt="Logout">
-                </button>
-            </div>
-
-        </header>
-
-      
-        <section class="dashboard-body">
-
-            <div class="welcome-banner">
-                <div>
-                    <h1>Welcome to Perpustakaan Kuala Lumpur, <span id="welcomeName">Aina</span>!</h1>
-                    <p>Member ID: PKL-20241829</p>
-                    <p>Secure your study spaces & high-speed workstations today.</p>
-                </div>
-            </div>
-
-            <section class="facility-section">
-                <h2 class="section-title">Book a Facility</h2>
-
-                <div class="facility-grid">
-
-                    <div class="facility-card">
-                        <div class="facility-image">
-                            <img src="images/discussion.jpeg" alt="Discussion Room">
-                        </div>
-
-                        <div class="facility-information">
-                            <h3>Book Discussion Room</h3>
-                            <span class="availability">6 Rooms Available</span>
-
-                            <ul>
-                                <li> Capacity: 4–8 Pax</li>
-                                <li> Whiteboard, LED TV, Air-Cond</li>
-                                <li> Quiet discussion spaces</li>
-                            </ul>
-
-                            <button class="book-button" data-page="Book Discussion Room">Book Room</button>
-                        </div>
-                    </div>
-
-                    <div class="facility-card">
-                        <div class="facility-image">
-                            <img src="images/icafe.jpeg" alt="iCafe PC">
-                        </div>
-
-                        <div class="facility-information">
-                            <h3>Book iCafe PC</h3>
-                            <span class="availability">6 PCs Available</span>
-
-                            <ul>
-                                <li>Individual workstation</li>
-                                <li>High-speed internet</li>
-                                <li>Academic & general software</li>
-                            </ul>
-
-                            <button class="book-button" data-page="Book iCafe PC">Book PC</button>
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-
-    
-            <section class="booking-section" id="active-bookings">
-                <h2 class="section-title">Active Bookings</h2>
-
-                <div class="booking-card">
-                    <span class="status-confirmed">CONFIRMED</span>
-                    <p class="booking-reference">PKL-BK-20261209-0042</p>
-
-                    <h3>iCafe PC - Station PC-07</h3>
-
-                    <p><strong>Date:</strong> 9 Dec 2026</p>
-                    <p><strong>Time:</strong> 2:00 PM – 4:00 PM</p>
-                    <p><strong>Location:</strong> Level 2, iCafe Zone</p>
-
-                    <div class="booking-actions">
-                        <button class="secondary-button" id="viewPassBtn">View Digital Pass</button>
-                        <button class="secondary-button cancel-button" id="cancelBookingBtn">Cancel Booking</button>
-                    </div>
-                </div>
-            </section>
-
-            <footer class="dashboard-footer">
-                <p>© 2026 Perpustakaan Kuala Lumpur. All Rights Reserved.</p>
-                <p>Operating Hours: 9:00 AM – 7:00 PM</p>
-            </footer>
-
-        </section>
-    </main>
-</div>
-
-<div class="modal-overlay" id="passModal">
-    <div class="modal-content">
-        <button class="modal-close" id="closePassModal">&times;</button>
-        <h2>Digital Booking Pass</h2>
-        <p>Perpustakaan Kuala Lumpur</p>
-        <div class="digital-qr">▦</div>
-        <h3>iCafe PC - Station PC-07</h3>
-        <p>Booking ID: PKL-BK-20261209-0042</p>
-        <p>Date: 9 Dec 2026</p>
-        <p>Time: 2:00 PM – 4:00 PM</p>
-        <span class="status-confirmed">CONFIRMED</span>
+<body class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-logo">
+        <i data-lucide="landmark" style="width: 28px; height: 28px;"></i>
+      </div>
+      <h1>Perpustakaan Kuala Lumpur</h1>
+      <p>iCafe &amp; Discussion Room Booking System</p>
     </div>
-</div>
 
-<div class="toast" id="toast"></div>
+    <form id="login-form">
+      <div class="form-group">
+        <label for="member-name">Full Name</label>
+        <div class="input-wrapper">
+          <i data-lucide="user"></i>
+          <input type="text" id="member-name" value="Aina" placeholder="Enter your name" required />
+        </div>
+      </div>
 
-<script src="script.js"></script>
+      <div class="form-group">
+        <label for="member-id">PKL Member ID</label>
+        <div class="input-wrapper">
+          <i data-lucide="id-card"></i>
+          <input type="text" id="member-id" value="PKL-20241829" placeholder="e.g., PKL-20241829" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="member-password">Password</label>
+        <div class="input-wrapper">
+          <i data-lucide="lock"></i>
+          <input type="password" id="member-password" value="••••••••" placeholder="Enter password" required />
+        </div>
+      </div>
+
+      <div class="login-options">
+        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+          <input type="checkbox" checked /> Remember me
+        </label>
+        <a href="#" onclick="alert('Please contact PKL Front Counter with your MyKad/Passport to reset your password.'); return false;">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn-primary btn-full">
+        <span>Sign In to Dashboard</span>
+        <i data-lucide="arrow-right" style="width: 17px; height: 17px;"></i>
+      </button>
+    </form>
+
+    <div class="login-hint">
+      Demo Access: Pre-filled with active PKL Member credentials. Click <strong>Sign In</strong> to continue.
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      localStorage.setItem('pkl_user_name', document.getElementById('member-name').value.trim() || 'Aina');
+      localStorage.setItem('pkl_member_id', document.getElementById('member-id').value.trim() || 'PKL-20241829');
+      window.location.href = 'dashboard.html';
+    });
+  </script>
 </body>
 </html>
