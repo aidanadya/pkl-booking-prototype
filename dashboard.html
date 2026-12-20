@@ -17,10 +17,10 @@
       <span class="system-subtitle">iCafe &amp; Discussion Room Booking System</span>
     </div>
     <div class="topbar-right">
-      <button class="icon-btn" id="notificationBtn" title="Notifications"><i data-lucide="bell"></i></button>
+      <button class="icon-btn" onclick="showToast('You are all caught up! No new notifications.')" title="Notifications"><i data-lucide="bell"></i></button>
       <div class="user-pill">
         <i data-lucide="user"></i>
-        <span id="header-user-display">George (PKL Member: PKL-20241829)</span>
+        <span id="header-user-display">Aina (PKL Member: PKL-20241829)</span>
       </div>
       <button class="icon-btn" onclick="logoutUser()" title="Logout"><i data-lucide="log-out"></i></button>
     </div>
@@ -32,14 +32,14 @@
         <a href="dashboard.html" class="nav-item active"><i data-lucide="home"></i><span>Dashboard</span></a>
         <a href="discussion-rooms.html" class="nav-item"><i data-lucide="calendar-plus"></i><span>Book Discussion Room</span></a>
         <a href="icafe.html" class="nav-item"><i data-lucide="monitor"></i><span>Book iCafe PC</span></a>
-        <a href="#active-bookings" class="nav-item"><i data-lucide="calendar-check"></i><span>My Bookings</span></a>
-        <a href="#" class="nav-item" onclick="showToast('PKL Rules: Max 2 hours per session. Arrive within 15 minutes.'); return false;"><i data-lucide="file-text"></i><span>PKL Rules &amp; Guidelines</span></a>
-        <a href="#" class="nav-item" onclick="showToast('Support: Visit Level 1 Front Counter or call 03-2612 3500.'); return false;"><i data-lucide="headphones"></i><span>Support</span></a>
+        <a href="dashboard.html#active-bookings" class="nav-item"><i data-lucide="calendar-check"></i><span>My Bookings</span></a>
+        <a href="#" class="nav-item" onclick="alert('PKL Rules & Guidelines:\n• Maximum 2 hours per booking session.\n• Arrive within 15 minutes of your start time.\n• Keep noise levels respectful.'); return false;"><i data-lucide="file-text"></i><span>PKL Rules &amp; Guidelines</span></a>
+        <a href="#" class="nav-item" onclick="alert('PKL Support:\nVisit Level 1 Front Counter or call 03-2612 3500.'); return false;"><i data-lucide="headphones"></i><span>Support</span></a>
       </nav>
       <div class="sidebar-profile">
         <div class="avatar-circle" id="sidebar-avatar">A</div>
         <div class="profile-info">
-          <div class="profile-name" id="sidebar-user-name">George</div>
+          <div class="profile-name" id="sidebar-user-name">Aina</div>
           <div class="profile-role">(PKL Member)</div>
         </div>
       </div>
@@ -48,7 +48,7 @@
     <main class="main-content">
       <div>
         <div class="welcome-banner">
-          <h1>Welcome to Perpustakaan Kuala Lumpur, <span id="welcomeName">George</span>!</h1>
+          <h1>Welcome to Perpustakaan Kuala Lumpur, <span id="welcomeName">Aina</span>!</h1>
           <p>Member ID: <span id="welcomeId">PKL-20241829</span> • Secure your study spaces &amp; high-speed workstations today.</p>
         </div>
 
@@ -64,7 +64,7 @@
                 <li>Whiteboard, LED Display &amp; Air-Cond</li>
                 <li>Quiet collaborative study spaces</li>
               </ul>
-              <a href="discussion-rooms.html" class="btn-primary btn-full">Book Discussion Room</a>
+              <button type="button" class="btn-primary btn-full" onclick="window.location.href='discussion-rooms.html'">Book Discussion Room</button>
             </div>
           </div>
 
@@ -78,16 +78,14 @@
                 <li>High-speed internet access</li>
                 <li>Academic &amp; productivity software</li>
               </ul>
-              <a href="icafe.html" class="btn-primary btn-full">Book iCafe PC</a>
+              <button type="button" class="btn-primary btn-full" onclick="window.location.href='icafe.html'">Book iCafe PC</button>
             </div>
           </div>
         </div>
 
         <section id="active-bookings">
           <h2 class="section-heading">Active Bookings</h2>
-          <div class="booking-card" id="activeBookingCard">
-            <!-- Populated dynamically via script -->
-          </div>
+          <div class="booking-card" id="activeBookingCard"></div>
         </section>
       </div>
 
@@ -98,7 +96,6 @@
     </main>
   </div>
 
-  <!-- Digital Pass Modal -->
   <div class="modal-overlay" id="passModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -106,10 +103,10 @@
         <button class="close-modal" id="closePassModal"><i data-lucide="x"></i></button>
       </div>
       <div style="text-align: center;">
-        <img id="modalQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=PKL-BK-20261216-0042" alt="QR Code" style="width: 140px; height: 140px; margin: 12px auto; border: 1px solid #e2e8f0; padding: 6px; border-radius: 8px;" />
+        <img id="modalQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=PKL-BK-20261219-0042" alt="QR Code" style="width: 140px; height: 140px; margin: 12px auto; border: 1px solid #e2e8f0; padding: 6px; border-radius: 8px;" />
         <h3 id="passResource" style="margin-bottom: 6px;">iCafe Workstation - PC-07</h3>
-        <p style="font-size: 13px; color: #64748b;" id="passRef">Booking ID: PKL-BK-20261216-0042</p>
-        <p style="font-size: 13px; color: #334155; margin-top: 6px;" id="passDateTime">2026-12-16 • 2:00 PM – 4:00 PM</p>
+        <p style="font-size: 13px; color: #64748b;" id="passRef">Booking ID: PKL-BK-20261219-0042</p>
+        <p style="font-size: 13px; color: #334155; margin-top: 6px;" id="passDateTime">2026-12-19 • 2:00 PM - 4:00 PM</p>
         <div style="margin-top: 12px;">
           <span class="badge badge-available">CONFIRMED</span>
         </div>
@@ -121,8 +118,7 @@
 
   <script>
     lucide.createIcons();
-
-    const userName = localStorage.getItem('pkl_user_name') || 'George';
+    const userName = localStorage.getItem('pkl_user_name') || 'Aina';
     const memberId = localStorage.getItem('pkl_member_id') || 'PKL-20241829';
 
     document.getElementById('header-user-display').textContent = `${userName} (PKL Member: ${memberId})`;
@@ -146,16 +142,11 @@
       setTimeout(() => toast.classList.remove('show'), 3000);
     }
 
-    document.getElementById('notificationBtn').addEventListener('click', () => {
-      showToast('You are all caught up! No new notifications.');
-    });
-
-    // Render Active Booking from localStorage (or default)
     const defaultBooking = {
-      ref: 'PKL-BK-20261216-0042',
+      ref: 'PKL-BK-20261219-0042',
       resource: 'iCafe Workstation - PC-07',
       location: 'Level 2, iCafe Zone',
-      date: '2026-12-16',
+      date: '2026-12-19',
       time: '2:00 PM - 4:00 PM'
     };
 
