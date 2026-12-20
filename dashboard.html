@@ -33,9 +33,8 @@
         <a href="discussion-rooms.html" class="nav-item"><i data-lucide="calendar-plus"></i><span>Book Discussion Room</span></a>
         <a href="icafe.html" class="nav-item"><i data-lucide="monitor"></i><span>Book iCafe PC</span></a>
         <a href="dashboard.html#active-bookings" class="nav-item"><i data-lucide="calendar-check"></i><span>My Bookings</span></a>
-        <a href="#" class="nav-item" onclick="alert('PKL Rules & Guidelines:\n• Maximum 2 hours per booking session.\n• Arrive within 15 minutes of your start time.\n• Keep noise levels respectful.'); return false;"><i data-lucide="file-text"></i><span>PKL Rules &amp; Guidelines</span></a>
-        <a href="#" class="nav-item" onclick="alert('PKL Support:\nVisit Level 1 Front Counter or call 03-2612 3500.'); return false;"><i data-lucide="headphones"></i><span>Support</span></a>
-      </nav>
+        <a href="#" class="nav-item" onclick="openInfoModal('rules'); return false;"><i data-lucide="file-text"></i><span>PKL Rules &amp; Guidelines</span></a>
+        <a href="#" class="nav-item" onclick="openInfoModal('support'); return false;"><i data-lucide="headphones"></i><span>Support</span></a>
       <div class="sidebar-profile">
         <div class="avatar-circle" id="sidebar-avatar">G</div>
         <div class="profile-info">
@@ -116,6 +115,22 @@
 
   <div class="toast" id="toast"></div>
 
+  <!-- Custom Info Modal (Replaces browser alert) -->
+<div class="modal-overlay" id="infoModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="infoModalTitle">Perpustakaan Kuala Lumpur</h3>
+      <button type="button" class="close-modal" onclick="closeInfoModal()">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body" id="infoModalBody" style="line-height: 1.6;"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn-primary" onclick="closeInfoModal()">Got It</button>
+    </div>
+  </div>
+</div>
+
   <script>
     lucide.createIcons();
     const userName = localStorage.getItem('pkl_user_name') || 'George';
@@ -192,6 +207,40 @@
     document.getElementById('closePassModal').addEventListener('click', () => {
       document.getElementById('passModal').classList.remove('show');
     });
+
+    function openInfoModal(type) {
+  const modal = document.getElementById('infoModal');
+  const title = document.getElementById('infoModalTitle');
+  const body = document.getElementById('infoModalBody');
+
+  if (type === 'rules') {
+    title.textContent = 'PKL Rules & Guidelines';
+    body.innerHTML = `
+      <p><strong>Perpustakaan Kuala Lumpur</strong></p>
+      <ul style="padding-left: 18px; margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
+        <li>Maximum <strong>2 hours</strong> per booking session.</li>
+        <li>Please check in within <strong>15 minutes</strong> of your start time.</li>
+        <li>No food or drinks are allowed near iCafe workstations.</li>
+        <li>Keep noise levels respectful inside discussion rooms.</li>
+      </ul>
+    `;
+  } else if (type === 'support') {
+    title.textContent = 'PKL Support & Helpdesk';
+    body.innerHTML = `
+      <p><strong>Perpustakaan Kuala Lumpur</strong></p>
+      <p style="margin-top: 8px;"><strong>Front Counter:</strong> Level 1 (Discussion Rooms) &amp; Level 2 (iCafe Zone)</p>
+      <p><strong>Phone:</strong> 03-2612 3500</p>
+      <p><strong>Operating Hours:</strong> 9:00 AM – 7:00 PM</p>
+    `;
+  }
+
+  modal.classList.add('show');
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function closeInfoModal() {
+  document.getElementById('infoModal').classList.remove('show');
+}
   </script>
 </body>
 </html>
