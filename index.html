@@ -23,7 +23,7 @@
         <label for="member-name">Full Name</label>
         <div class="input-wrapper">
           <i data-lucide="user"></i>
-          <input type="text" id="member-name" value="Aina" placeholder="Enter your name" required />
+          <input type="text" id="member-name" value="George" placeholder="Enter your name" required />
         </div>
       </div>
 
@@ -65,7 +65,7 @@
     lucide.createIcons();
     document.getElementById('login-form').addEventListener('submit', function(e) {
       e.preventDefault();
-      localStorage.setItem('pkl_user_name', document.getElementById('member-name').value.trim() || 'Aina');
+      localStorage.setItem('pkl_user_name', document.getElementById('member-name').value.trim() || 'George');
       localStorage.setItem('pkl_member_id', document.getElementById('member-id').value.trim() || 'PKL-20241829');
       window.location.href = 'dashboard.html';
     });
