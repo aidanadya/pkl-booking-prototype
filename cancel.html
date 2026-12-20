@@ -17,11 +17,12 @@
       <span class="system-subtitle">iCafe &amp; Discussion Room Booking System</span>
     </div>
     <div class="topbar-right">
+      <button class="icon-btn" onclick="alert('No new notifications.')" title="Notifications"><i data-lucide="bell"></i></button>
       <div class="user-pill">
         <i data-lucide="user"></i>
-        <span id="header-user-display">George (PKL Member: PKL-20241829)</span>
+        <span id="header-user-display">Aina (PKL Member: PKL-20241829)</span>
       </div>
-      <button class="icon-btn" onclick="logoutUser()"><i data-lucide="log-out"></i></button>
+      <button class="icon-btn" onclick="logoutUser()" title="Logout"><i data-lucide="log-out"></i></button>
     </div>
   </header>
 
@@ -32,6 +33,8 @@
         <a href="discussion-rooms.html" class="nav-item"><i data-lucide="calendar-plus"></i><span>Book Discussion Room</span></a>
         <a href="icafe.html" class="nav-item active"><i data-lucide="monitor"></i><span>Book iCafe PC</span></a>
         <a href="dashboard.html#active-bookings" class="nav-item"><i data-lucide="calendar-check"></i><span>My Bookings</span></a>
+        <a href="#" class="nav-item" onclick="alert('PKL Rules & Guidelines:\n• Maximum 2 hours per booking session.\n• Arrive within 15 minutes of your start time.\n• Keep noise levels respectful.'); return false;"><i data-lucide="file-text"></i><span>PKL Rules &amp; Guidelines</span></a>
+        <a href="#" class="nav-item" onclick="alert('PKL Support:\nVisit Level 2 iCafe Counter or call 03-2612 3500.'); return false;"><i data-lucide="headphones"></i><span>Support</span></a>
       </nav>
       <div class="sidebar-profile">
         <div class="avatar-circle" id="sidebar-avatar">A</div>
@@ -47,7 +50,7 @@
         <div class="status-icon cancelled"><i data-lucide="x-circle" style="width: 34px; height: 34px;"></i></div>
         <h2>Payment &amp; Booking Cancelled</h2>
         <p class="status-sub">
-          No charges were made to your account, <strong id="canName">George</strong>. Your temporary hold on <strong id="canPc">iCafe PC-07</strong> has been released.
+          No charges were made to your account, <strong id="canName">Aina</strong>. Your temporary hold on <strong id="canPc">iCafe PC-07</strong> has been released.
         </p>
 
         <div class="receipt-box">
@@ -57,8 +60,8 @@
           </div>
           <hr class="hr-divider" />
           <div class="receipt-grid">
-            <div><span class="detail-label">Member</span><p class="detail-value" id="canMember">George (PKL-20241829)</p></div>
-            <div><span class="detail-label">Date</span><p class="detail-value" id="canDate">2026-12-16</p></div>
+            <div><span class="detail-label">Member</span><p class="detail-value" id="canMember">Aina (PKL-20241829)</p></div>
+            <div><span class="detail-label">Date</span><p class="detail-value" id="canDate">2026-12-19</p></div>
             <div><span class="detail-label">Time Slot</span><p class="detail-value" id="canTime">2:00 PM - 4:00 PM</p></div>
             <div><span class="detail-label">Amount Charged</span><p class="detail-value">RM 0.00</p></div>
           </div>
@@ -80,7 +83,7 @@
     document.getElementById('sidebar-user-name').textContent = userName;
     document.getElementById('sidebar-avatar').textContent = userName.charAt(0).toUpperCase();
 
-    const pending = JSON.parse(localStorage.getItem('pkl_pending_payment')) || { pcId: 'PC-07', date: '2026-12-16', time: '2:00 PM - 4:00 PM' };
+    const pending = JSON.parse(localStorage.getItem('pkl_pending_payment')) || { pcId: 'PC-07', date: '2026-12-19', time: '2:00 PM - 4:00 PM' };
     document.getElementById('canName').textContent = userName;
     document.getElementById('canPc').textContent = `iCafe ${pending.pcId}`;
     document.getElementById('canResource').textContent = `iCafe Workstation - ${pending.pcId}`;
