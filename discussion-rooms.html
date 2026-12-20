@@ -6,7 +6,7 @@
   <title>Discussion Room Selection - Perpustakaan Kuala Lumpur</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
@@ -17,27 +17,29 @@
       <span class="system-subtitle">iCafe &amp; Discussion Room Booking System</span>
     </div>
     <div class="topbar-right">
-      <button class="icon-btn" onclick="alert('No new notifications.')"><i data-lucide="bell"></i></button>
+      <button class="icon-btn" onclick="alert('No new notifications.')" title="Notifications"><i data-lucide="bell"></i></button>
       <div class="user-pill">
         <i data-lucide="user"></i>
-        <span id="header-user-display">George (PKL Member: PKL-20241829)</span>
+        <span id="header-user-display">Aina (PKL Member: PKL-20241829)</span>
       </div>
-      <button class="icon-btn" onclick="logoutUser()"><i data-lucide="log-out"></i></button>
+      <button class="icon-btn" onclick="logoutUser()" title="Logout"><i data-lucide="log-out"></i></button>
     </div>
   </header>
 
   <div class="app-container">
     <aside class="sidebar">
       <nav class="nav-menu">
-        <a href="./dashboard.html" class="nav-item"><i data-lucide="home"></i><span>Dashboard</span></a>
-        <a href="./discussion-rooms.html" class="nav-item active"><i data-lucide="calendar-plus"></i><span>Book Discussion Room</span></a>
-        <a href="./icafe.html" class="nav-item"><i data-lucide="monitor"></i><span>Book iCafe PC</span></a>
-        <a href="./dashboard.html#active-bookings" class="nav-item"><i data-lucide="calendar-check"></i><span>My Bookings</span></a>
+        <a href="dashboard.html" class="nav-item"><i data-lucide="home"></i><span>Dashboard</span></a>
+        <a href="discussion-rooms.html" class="nav-item active"><i data-lucide="calendar-plus"></i><span>Book Discussion Room</span></a>
+        <a href="icafe.html" class="nav-item"><i data-lucide="monitor"></i><span>Book iCafe PC</span></a>
+        <a href="dashboard.html#active-bookings" class="nav-item"><i data-lucide="calendar-check"></i><span>My Bookings</span></a>
+        <a href="#" class="nav-item" onclick="alert('PKL Rules & Guidelines:\n• Maximum 2 hours per booking session.\n• Arrive within 15 minutes of your start time.\n• Keep noise levels respectful.'); return false;"><i data-lucide="file-text"></i><span>PKL Rules &amp; Guidelines</span></a>
+        <a href="#" class="nav-item" onclick="alert('PKL Support:\nVisit Level 1 Front Counter or call 03-2612 3500.'); return false;"><i data-lucide="headphones"></i><span>Support</span></a>
       </nav>
       <div class="sidebar-profile">
         <div class="avatar-circle" id="sidebar-avatar">A</div>
         <div class="profile-info">
-          <div class="profile-name" id="sidebar-user-name">George</div>
+          <div class="profile-name" id="sidebar-user-name">Aina</div>
           <div class="profile-role">(PKL Member)</div>
         </div>
       </div>
@@ -46,7 +48,7 @@
     <main class="main-content">
       <div>
         <nav class="breadcrumb">
-          <a href="./dashboard.html">Dashboard</a>
+          <a href="dashboard.html">Dashboard</a>
           <i data-lucide="chevron-right"></i>
           <span>Book Discussion Room</span>
         </nav>
@@ -90,7 +92,7 @@
               <span class="amenity-tag"><i data-lucide="tv"></i> LED Display</span>
               <span class="amenity-tag"><i data-lucide="snowflake"></i> Air-Cond</span>
             </div>
-            <button class="btn-select" onclick="openBookingModal('Discussion Room A1 (Level 1)', '6 Pax')">Select Room</button>
+            <button type="button" class="btn-select" onclick="openBookingModal('Discussion Room A1 (Level 1)', '6 Pax')">Select Room</button>
           </div>
 
           <div class="room-card" data-name="Discussion Room A2 (Level 1)" data-capacity="8">
@@ -104,7 +106,7 @@
               <span class="amenity-tag"><i data-lucide="square"></i> Whiteboard</span>
               <span class="amenity-tag"><i data-lucide="snowflake"></i> Air-Cond</span>
             </div>
-            <button class="btn-disabled" disabled>Unavailable</button>
+            <button type="button" class="btn-disabled" disabled>Unavailable</button>
           </div>
 
           <div class="room-card" data-name="Discussion Room B1 (Level 2)" data-capacity="4">
@@ -118,7 +120,7 @@
               <span class="amenity-tag"><i data-lucide="tv"></i> LED Display</span>
               <span class="amenity-tag"><i data-lucide="snowflake"></i> Air-Cond</span>
             </div>
-            <button class="btn-select" onclick="openBookingModal('Discussion Room B1 (Level 2)', '4 Pax')">Select Room</button>
+            <button type="button" class="btn-select" onclick="openBookingModal('Discussion Room B1 (Level 2)', '4 Pax')">Select Room</button>
           </div>
 
           <div class="room-card" data-name="Discussion Room B2 (Level 2)" data-capacity="6">
@@ -132,7 +134,7 @@
               <span class="amenity-tag"><i data-lucide="tv"></i> LED Display</span>
               <span class="amenity-tag"><i data-lucide="snowflake"></i> Air-Cond</span>
             </div>
-            <button class="btn-disabled" disabled>Under Maintenance</button>
+            <button type="button" class="btn-disabled" disabled>Under Maintenance</button>
           </div>
         </section>
       </div>
@@ -156,15 +158,15 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn-secondary" onclick="closeBookingModal()">Cancel</button>
-        <button class="btn-primary" onclick="confirmBooking()">Confirm Booking</button>
+        <button type="button" class="btn-secondary" onclick="closeBookingModal()">Cancel</button>
+        <button type="button" class="btn-primary" onclick="confirmBooking()">Confirm Booking</button>
       </div>
     </div>
   </div>
 
   <script>
     lucide.createIcons();
-    const userName = localStorage.getItem('pkl_user_name') || 'George';
+    const userName = localStorage.getItem('pkl_user_name') || 'Aina';
     const memberId = localStorage.getItem('pkl_member_id') || 'PKL-20241829';
     document.getElementById('header-user-display').textContent = `${userName} (PKL Member: ${memberId})`;
     document.getElementById('sidebar-user-name').textContent = userName;
@@ -173,7 +175,7 @@
     function logoutUser() {
       localStorage.removeItem('pkl_user_name');
       localStorage.removeItem('pkl_member_id');
-      window.location.href = './index.html';
+      window.location.href = 'index.html';
     }
 
     const searchInput = document.getElementById('filter-search');
@@ -221,7 +223,7 @@
         time: time
       }));
       alert(`Success! ${room} reserved for ${userName}.`);
-      window.location.href = './dashboard.html';
+      window.location.href = 'dashboard.html';
     }
   </script>
 </body>
