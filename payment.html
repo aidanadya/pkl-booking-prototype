@@ -20,7 +20,7 @@
       <button class="icon-btn" onclick="alert('No new notifications.')" title="Notifications"><i data-lucide="bell"></i></button>
       <div class="user-pill">
         <i data-lucide="user"></i>
-        <span id="header-user-display">Aina (PKL Member: PKL-20241829)</span>
+        <span id="header-user-display">George (PKL Member: PKL-20241829)</span>
       </div>
       <button class="icon-btn" onclick="logoutUser()" title="Logout"><i data-lucide="log-out"></i></button>
     </div>
@@ -37,9 +37,9 @@
         <a href="#" class="nav-item" onclick="alert('PKL Support:\nVisit Level 2 iCafe Counter or call 03-2612 3500.'); return false;"><i data-lucide="headphones"></i><span>Support</span></a>
       </nav>
       <div class="sidebar-profile">
-        <div class="avatar-circle" id="sidebar-avatar">A</div>
+        <div class="avatar-circle" id="sidebar-avatar">G</div>
         <div class="profile-info">
-          <div class="profile-name" id="sidebar-user-name">Aina</div>
+          <div class="profile-name" id="sidebar-user-name">George</div>
           <div class="profile-role">(PKL Member)</div>
         </div>
       </div>
@@ -95,9 +95,9 @@
 
             <h2 class="section-heading" style="margin-top: 22px;">Member Details</h2>
             <div class="member-grid">
-              <div><span class="detail-label">Name</span><p class="detail-value" id="payName">Aina</p></div>
+              <div><span class="detail-label">Name</span><p class="detail-value" id="payName">George</p></div>
               <div><span class="detail-label">PKL Member ID</span><p class="detail-value" id="payId">PKL-20241829</p></div>
-              <div><span class="detail-label">Email</span><p class="detail-value" id="payEmail">aina@student.edu.my</p></div>
+              <div><span class="detail-label">Email</span><p class="detail-value" id="payEmail">George@student.edu.my</p></div>
             </div>
 
             <div class="notice-box">
@@ -142,7 +142,7 @@
 
   <script>
     lucide.createIcons();
-    const userName = localStorage.getItem('pkl_user_name') || 'Aina';
+    const userName = localStorage.getItem('pkl_user_name') || 'George';
     const memberId = localStorage.getItem('pkl_member_id') || 'PKL-20241829';
     document.getElementById('header-user-display').textContent = `${userName} (PKL Member: ${memberId})`;
     document.getElementById('sidebar-user-name').textContent = userName;
