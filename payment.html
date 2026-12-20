@@ -17,12 +17,12 @@
       <span class="system-subtitle">iCafe &amp; Discussion Room Booking System</span>
     </div>
     <div class="topbar-right">
-      <button class="icon-btn" onclick="alert('No new notifications.')"><i data-lucide="bell"></i></button>
+      <button class="icon-btn" onclick="alert('No new notifications.')" title="Notifications"><i data-lucide="bell"></i></button>
       <div class="user-pill">
         <i data-lucide="user"></i>
-        <span id="header-user-display">George (PKL Member: PKL-20241829)</span>
+        <span id="header-user-display">Aina (PKL Member: PKL-20241829)</span>
       </div>
-      <button class="icon-btn" onclick="logoutUser()"><i data-lucide="log-out"></i></button>
+      <button class="icon-btn" onclick="logoutUser()" title="Logout"><i data-lucide="log-out"></i></button>
     </div>
   </header>
 
@@ -33,11 +33,13 @@
         <a href="discussion-rooms.html" class="nav-item"><i data-lucide="calendar-plus"></i><span>Book Discussion Room</span></a>
         <a href="icafe.html" class="nav-item active"><i data-lucide="monitor"></i><span>Book iCafe PC</span></a>
         <a href="dashboard.html#active-bookings" class="nav-item"><i data-lucide="calendar-check"></i><span>My Bookings</span></a>
+        <a href="#" class="nav-item" onclick="alert('PKL Rules & Guidelines:\n• Maximum 2 hours per booking session.\n• Arrive within 15 minutes of your start time.\n• Keep noise levels respectful.'); return false;"><i data-lucide="file-text"></i><span>PKL Rules &amp; Guidelines</span></a>
+        <a href="#" class="nav-item" onclick="alert('PKL Support:\nVisit Level 2 iCafe Counter or call 03-2612 3500.'); return false;"><i data-lucide="headphones"></i><span>Support</span></a>
       </nav>
       <div class="sidebar-profile">
         <div class="avatar-circle" id="sidebar-avatar">A</div>
         <div class="profile-info">
-          <div class="profile-name" id="sidebar-user-name">George</div>
+          <div class="profile-name" id="sidebar-user-name">Aina</div>
           <div class="profile-role">(PKL Member)</div>
         </div>
       </div>
@@ -93,9 +95,9 @@
 
             <h2 class="section-heading" style="margin-top: 22px;">Member Details</h2>
             <div class="member-grid">
-              <div><span class="detail-label">Name</span><p class="detail-value" id="payName">George</p></div>
+              <div><span class="detail-label">Name</span><p class="detail-value" id="payName">Aina</p></div>
               <div><span class="detail-label">PKL Member ID</span><p class="detail-value" id="payId">PKL-20241829</p></div>
-              <div><span class="detail-label">Email</span><p class="detail-value" id="payEmail">george63@student.edu.my</p></div>
+              <div><span class="detail-label">Email</span><p class="detail-value" id="payEmail">aina@student.edu.my</p></div>
             </div>
 
             <div class="notice-box">
@@ -105,7 +107,7 @@
 
             <label class="terms-check">
               <input type="checkbox" checked required />
-              <span>I agree to Perpustakaan Kuala Lumpur (PKL) iCafe <a href="#">usage terms and policy</a>.</span>
+              <span>I agree to Perpustakaan Kuala Lumpur (PKL) iCafe <a href="#" onclick="alert('Usage policy: No food/drinks near PCs.'); return false;">usage terms and policy</a>.</span>
             </label>
 
             <div class="action-buttons">
@@ -123,7 +125,7 @@
             <div class="summary-list">
               <div class="summary-row"><span class="label">Venue</span><span class="value">Perpustakaan Kuala Lumpur</span></div>
               <div class="summary-row"><span class="label">Resource</span><span class="value" id="sumPc">iCafe Workstation - PC-07</span></div>
-              <div class="summary-row"><span class="label">Date</span><span class="value" id="sumDate">2026-12-16</span></div>
+              <div class="summary-row"><span class="label">Date</span><span class="value" id="sumDate">2026-12-19</span></div>
               <div class="summary-row"><span class="label">Time</span><span class="value" id="sumTime">2:00 PM - 4:00 PM</span></div>
               <div class="summary-row"><span class="label">Rate</span><span class="value">RM 1.00 / Hour</span></div>
             </div>
@@ -140,7 +142,7 @@
 
   <script>
     lucide.createIcons();
-    const userName = localStorage.getItem('pkl_user_name') || 'George';
+    const userName = localStorage.getItem('pkl_user_name') || 'Aina';
     const memberId = localStorage.getItem('pkl_member_id') || 'PKL-20241829';
     document.getElementById('header-user-display').textContent = `${userName} (PKL Member: ${memberId})`;
     document.getElementById('sidebar-user-name').textContent = userName;
@@ -149,7 +151,7 @@
     document.getElementById('payId').textContent = memberId;
     document.getElementById('payEmail').textContent = `${userName.toLowerCase()}@student.university.edu`;
 
-    const pending = JSON.parse(localStorage.getItem('pkl_pending_payment')) || { pcId: 'PC-07', date: '2026-12-16', time: '2:00 PM - 4:00 PM', total: 'RM 2.00' };
+    const pending = JSON.parse(localStorage.getItem('pkl_pending_payment')) || { pcId: 'PC-07', date: '2026-12-19', time: '2:00 PM - 4:00 PM', total: 'RM 2.00' };
     document.getElementById('sumPc').textContent = `iCafe Workstation - ${pending.pcId}`;
     document.getElementById('sumDate').textContent = pending.date;
     document.getElementById('sumTime').textContent = pending.time;
